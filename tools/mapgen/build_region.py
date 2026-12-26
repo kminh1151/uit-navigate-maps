@@ -107,6 +107,16 @@ def region_bbox(r, adm):
     return [round(min(la0, hb[0]), 5), round(min(lo0, hb[1]), 5), round(max(la1, hb[2]), 5), round(max(lo1, hb[3]), 5)], f'ghi tay + ranh gioi OSM ({len(got)})'
 
 
+def cut_one(pbf, r, work):
+    """Cat PBF ca nuoc lay 1 vung (osmium-tool). Cat TUNG VUNG ngay truoc khi lam (khong cat het mot luc):
+    cat 7 vung lon cung luc voi complete_ways ton qua nhieu RAM -> may GitHub Actions bi tat giua chung."""
+    if not shutil.which('osmium'):
+        return pbf
+    b = r['_bbox']; out = os.path.join(work, f"{r['id']}_cut.osm.pbf")
+    run(['osmium', 'extract', '--overwrite', '--strategy', 'complete_ways', '-b', f'{b[1]},{b[0]},{b[3]},{b[2]}', '-o', out, pbf])
+    return out
+
+
 def precut(pbf, regions, work):
     """Cat PBF ca nuoc thanh tung vung trong 1 lan doc bang osmium-tool. Tra ve {id: duong dan pbf vung} (rong neu khong co osmium)."""
     if not shutil.which('osmium'):
@@ -164,7 +174,7 @@ def main():
     for r in want:
         r['_bbox'], src = region_bbox(r, adm)
         print(f"{r['id']:7s} khung bao {r['_bbox']} ({src})", flush=True)
-    cuts = precut(a.pbf, want, a.work)
+    cuts = {}
     chb = os.path.join(a.work, 'ch_build')
     if not os.path.exists(chb):
         run(['g++', '-O3', '-march=native', '-std=c++17', os.path.join(HERE, 'ch_build.cpp'), '-o', chb])
@@ -174,7 +184,8 @@ def main():
         rid = r['id']; ex = os.path.join(a.work, rid + '_extract'); pkg = os.path.join(a.work, rid)
         shutil.rmtree(pkg, ignore_errors=True)
         b = r['_bbox']
-        run([sys.executable, os.path.join(HERE, 'extract.py'), cuts.get(rid, a.pbf), ex, '--bbox', ','.join(str(x) for x in b)])
+        cuts[rid] = cut_one(a.pbf, r, a.work)
+        run([sys.executable, os.path.join(HERE, 'extract.py'), cuts[rid], ex, '--bbox', ','.join(str(x) for x in b)])
         run([sys.executable, os.path.join(HERE, 'build_graph.py'), ex, pkg, '--id', rid, '--name', r['name'], '--osm-date', date])
         run([chb, pkg, '300'])     # xay CH + tu kiem 300 truy van ngau nhien so voi Dijkstra (phai 0 sai)
         os.remove(os.path.join(pkg, 'ebg.bin')) if os.path.exists(os.path.join(pkg, 'ebg.bin')) else None
@@ -190,7 +201,7 @@ def main():
         catalog['updated'] = datetime.date.today().isoformat()
         json.dump(catalog, open(cat_path, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
         shutil.rmtree(pkg, ignore_errors=True); shutil.rmtree(ex, ignore_errors=True)   # GitHub Actions chi co ~14 GB dia
-        if rid in cuts and os.path.exists(cuts[rid]): os.remove(cuts[rid])
+        if cuts.get(rid) not in (None, a.pbf) and os.path.exists(cuts[rid]): os.remove(cuts[rid])
         print(f'XONG {rid}: {ent["total_bytes"]/1e6:.0f} MB tren the, {ent["zip_bytes"]/1e6:.0f} MB tai ve', flush=True)
 
 
