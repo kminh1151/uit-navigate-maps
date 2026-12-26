@@ -205,10 +205,15 @@ def build_one(a, r, cuts, chb, cat_path, order, date):
     z = os.path.join(a.out, f'{rid}.zip')
     run([sys.executable, os.path.join(HERE, 'pack_region.py'), pkg, '--zip', z])
     man = json.load(open(os.path.join(pkg, 'manifest.json'), encoding='utf-8'))
+    # file tim kiem rieng (vai MB): app tai ve dien thoai de tim dia diem offline cho ban do DA CO tren the man hinh,
+    # khong phai tai lai ca goi / cam the vao dien thoai
+    sb = os.path.join(a.out, f'{rid}.search.bin'); shutil.copyfile(os.path.join(pkg, 'search.bin'), sb)
     ent = {'id': rid, 'name': r['name'], 'osm_date': date, 'bbox': man['bbox'], 'total_bytes': man['total_bytes'],
            'zip_bytes': os.path.getsize(z), 'sha256': hashlib.sha256(open(z, 'rb').read()).hexdigest(),
            'zip_url': (a.base_url.rstrip('/') + '/' if a.base_url else '') + f'{rid}.zip', 'note': r.get('note', ''),
-           'aliases': r.get('aliases', [])}
+           'aliases': r.get('aliases', []),
+           'search_url': (a.base_url.rstrip('/') + '/' if a.base_url else '') + f'{rid}.search.bin', 'search_bytes': os.path.getsize(sb),
+           'search_sha256': hashlib.sha256(open(sb, 'rb').read()).hexdigest()}
     catalog['regions'] = [x for x in catalog['regions'] if x['id'] != rid] + [ent]
     catalog['regions'].sort(key=lambda x: order.index(x['id']) if x['id'] in order else 999)
     catalog['updated'] = datetime.date.today().isoformat()
