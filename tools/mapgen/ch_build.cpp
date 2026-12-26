@@ -172,11 +172,12 @@ int main(int argc, char** argv) {
   vector<u32> df(N, NONE), db(N, NONE), dd(N, NONE); vector<u32> tf, tb, td;
   vector<char> act(NC, 0);
   auto ok = [&](const E& e) { if (!(e.w & CONDBIT)) return true; for (u32 c : sets[e.mid]) if (act[c]) return false; return true; };
+  vector<u32> cn; for (u32 v = 0; v < N; v++) if (core[v]) cn.push_back(v);   // vung khong co duong cam theo gio -> cn rong
   for (int q = 0; q < nverify; q++) {
     u32 slot = rng() % NSLOT; for (u32 c = 0; c < NC; c++) act[c] = cond_on(c, slot);
     // nua so cau: di ngang qua mot nut loi de chac chan thu canh co dieu kien
     u32 s, t;
-    if (q % 2) { vector<u32> cn; for (u32 v = 0; v < N; v++) if (core[v]) cn.push_back(v); u32 c0 = cn[rng() % cn.size()];
+    if (q % 2 && !cn.empty()) { u32 c0 = cn[rng() % cn.size()];
       s = c0; for (int k = 0; k < 6; k++) { auto& L = gout[s]; if (L.empty()) break; s = L[rng() % L.size()].n; } s = (rng() & 1) ? c0 : rng() % N; t = rng() % N; if (q % 4 == 1) swap(s, t); }
     else { s = rng() % N; t = rng() % N; }
     for (u32 x : td) dd[x] = NONE; td.clear();

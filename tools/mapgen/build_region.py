@@ -179,30 +179,43 @@ def main():
     if not os.path.exists(chb):
         run(['g++', '-O3', '-march=native', '-std=c++17', os.path.join(HERE, 'ch_build.cpp'), '-o', chb])
     cat_path = os.path.join(a.out, 'regions.json')
-    catalog = json.load(open(cat_path, encoding='utf-8')) if os.path.exists(cat_path) else {'version': 1, 'regions': []}
+    failed = []
     for r in want:
-        rid = r['id']; ex = os.path.join(a.work, rid + '_extract'); pkg = os.path.join(a.work, rid)
-        shutil.rmtree(pkg, ignore_errors=True)
-        b = r['_bbox']
-        cuts[rid] = cut_one(a.pbf, r, a.work)
-        run([sys.executable, os.path.join(HERE, 'extract.py'), cuts[rid], ex, '--bbox', ','.join(str(x) for x in b)])
-        run([sys.executable, os.path.join(HERE, 'build_graph.py'), ex, pkg, '--id', rid, '--name', r['name'], '--osm-date', date])
-        run([chb, pkg, '300'])     # xay CH + tu kiem 300 truy van ngau nhien so voi Dijkstra (phai 0 sai)
-        os.remove(os.path.join(pkg, 'ebg.bin')) if os.path.exists(os.path.join(pkg, 'ebg.bin')) else None
-        z = os.path.join(a.out, f'{rid}.zip')
-        run([sys.executable, os.path.join(HERE, 'pack_region.py'), pkg, '--zip', z])
-        man = json.load(open(os.path.join(pkg, 'manifest.json'), encoding='utf-8'))
-        ent = {'id': rid, 'name': r['name'], 'osm_date': date, 'bbox': man['bbox'], 'total_bytes': man['total_bytes'],
-               'zip_bytes': os.path.getsize(z), 'sha256': hashlib.sha256(open(z, 'rb').read()).hexdigest(),
-               'zip_url': (a.base_url.rstrip('/') + '/' if a.base_url else '') + f'{rid}.zip', 'note': r.get('note', ''),
-               'aliases': r.get('aliases', [])}
-        catalog['regions'] = [x for x in catalog['regions'] if x['id'] != rid] + [ent]
-        catalog['regions'].sort(key=lambda x: order.index(x['id']) if x['id'] in order else 999)
-        catalog['updated'] = datetime.date.today().isoformat()
-        json.dump(catalog, open(cat_path, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-        shutil.rmtree(pkg, ignore_errors=True); shutil.rmtree(ex, ignore_errors=True)   # GitHub Actions chi co ~14 GB dia
-        if cuts.get(rid) not in (None, a.pbf) and os.path.exists(cuts[rid]): os.remove(cuts[rid])
-        print(f'XONG {rid}: {ent["total_bytes"]/1e6:.0f} MB tren the, {ent["zip_bytes"]/1e6:.0f} MB tai ve', flush=True)
+        try:
+            build_one(a, r, cuts, chb, cat_path, order, date)
+        except Exception as e:   # 1 vung loi khong lam hong ca phan viec
+            print(f"LOI vung {r['id']}: {e}", flush=True); failed.append(r['id'])
+            shutil.rmtree(os.path.join(a.work, r['id']), ignore_errors=True); shutil.rmtree(os.path.join(a.work, r['id'] + '_extract'), ignore_errors=True)
+            c = cuts.get(r['id'])
+            if c and c != a.pbf and os.path.exists(c): os.remove(c)
+    if failed: print('CAC VUNG LOI:', ', '.join(failed), flush=True)
+    if len(failed) == len(want): sys.exit(1)
+
+
+def build_one(a, r, cuts, chb, cat_path, order, date):
+    rid = r['id']; ex = os.path.join(a.work, rid + '_extract'); pkg = os.path.join(a.work, rid)
+    shutil.rmtree(pkg, ignore_errors=True)
+    catalog = json.load(open(cat_path, encoding='utf-8')) if os.path.exists(cat_path) else {'version': 1, 'regions': []}
+    b = r['_bbox']
+    cuts[rid] = cut_one(a.pbf, r, a.work)
+    run([sys.executable, os.path.join(HERE, 'extract.py'), cuts[rid], ex, '--bbox', ','.join(str(x) for x in b)])
+    run([sys.executable, os.path.join(HERE, 'build_graph.py'), ex, pkg, '--id', rid, '--name', r['name'], '--osm-date', date])
+    run([chb, pkg, '300'])     # xay CH + tu kiem 300 truy van ngau nhien so voi Dijkstra (phai 0 sai)
+    os.remove(os.path.join(pkg, 'ebg.bin')) if os.path.exists(os.path.join(pkg, 'ebg.bin')) else None
+    z = os.path.join(a.out, f'{rid}.zip')
+    run([sys.executable, os.path.join(HERE, 'pack_region.py'), pkg, '--zip', z])
+    man = json.load(open(os.path.join(pkg, 'manifest.json'), encoding='utf-8'))
+    ent = {'id': rid, 'name': r['name'], 'osm_date': date, 'bbox': man['bbox'], 'total_bytes': man['total_bytes'],
+           'zip_bytes': os.path.getsize(z), 'sha256': hashlib.sha256(open(z, 'rb').read()).hexdigest(),
+           'zip_url': (a.base_url.rstrip('/') + '/' if a.base_url else '') + f'{rid}.zip', 'note': r.get('note', ''),
+           'aliases': r.get('aliases', [])}
+    catalog['regions'] = [x for x in catalog['regions'] if x['id'] != rid] + [ent]
+    catalog['regions'].sort(key=lambda x: order.index(x['id']) if x['id'] in order else 999)
+    catalog['updated'] = datetime.date.today().isoformat()
+    json.dump(catalog, open(cat_path, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    shutil.rmtree(pkg, ignore_errors=True); shutil.rmtree(ex, ignore_errors=True)   # GitHub Actions chi co ~14 GB dia
+    if cuts.get(rid) not in (None, a.pbf) and os.path.exists(cuts[rid]): os.remove(cuts[rid])
+    print(f'XONG {rid}: {ent["total_bytes"]/1e6:.0f} MB tren the, {ent["zip_bytes"]/1e6:.0f} MB tai ve', flush=True)
 
 
 if __name__ == '__main__':
