@@ -1,0 +1,735 @@
+{
+ "_ghi_chu": "Ca nuoc theo 34 tinh/thanh tu 1/7/2025 + 1 goi nho TP.HCM noi thanh cu. 'osm' = ten ranh gioi tinh (admin_level=4) tren OpenStreetMap, ten moi va ten cu truoc sap nhap: build_region.py tinh khung bao that tu cac ranh gioi nay (rong them 3 km); 'bbox' chi dung khi khong tim thay ranh gioi. 'aliases' = ten cu + noi noi tieng, de app tim goi theo ten khi khong co mang. Chua gom dao xa (Truong Sa, Hoang Sa, Con Dao, Bach Long Vi, Phu Quy).",
+ "regions": [
+  {
+   "id": "hcm",
+   "name": "TP. Hồ Chí Minh (nội thành cũ)",
+   "bbox": [
+    10.37,
+    106.35,
+    11.17,
+    107.03
+   ],
+   "note": "TP.HCM cũ, có cả làng ĐH ĐHQG (Thủ Đức). Gói gọn nhất cho đi lại hằng ngày",
+   "aliases": [
+    "Sài Gòn",
+    "Thủ Đức",
+    "Củ Chi",
+    "Bình Chánh",
+    "Nhà Bè",
+    "Hóc Môn",
+    "Làng Đại học",
+    "Làng ĐH",
+    "Đại học Quốc gia",
+    "ĐHQG",
+    "UIT",
+    "Linh Trung",
+    "Quận 12",
+    "Gò Vấp",
+    "Bình Thạnh",
+    "Tân Bình",
+    "Quận 1"
+   ]
+  },
+  {
+   "id": "hcmm",
+   "name": "TP. Hồ Chí Minh (+ Bình Dương, Bà Rịa - Vũng Tàu)",
+   "osm": [
+    "Hồ Chí Minh",
+    "Bình Dương",
+    "Bà Rịa - Vũng Tàu",
+    "Bà Rịa – Vũng Tàu"
+   ],
+   "bbox": [
+    10.3,
+    106.33,
+    11.55,
+    107.6
+   ],
+   "aliases": [
+    "Sài Gòn",
+    "Bình Dương",
+    "Thủ Dầu Một",
+    "Dĩ An",
+    "Thuận An",
+    "Bà Rịa",
+    "Vũng Tàu",
+    "Long Hải",
+    "Hồ Tràm",
+    "Cần Giờ"
+   ]
+  },
+  {
+   "id": "hn",
+   "name": "Hà Nội",
+   "osm": [
+    "Hà Nội"
+   ],
+   "bbox": [
+    20.53,
+    105.28,
+    21.39,
+    106.03
+   ],
+   "aliases": [
+    "Hanoi",
+    "Sơn Tây",
+    "Ba Vì"
+   ]
+  },
+  {
+   "id": "hp",
+   "name": "Hải Phòng (+ Hải Dương)",
+   "osm": [
+    "Hải Phòng",
+    "Hải Dương"
+   ],
+   "bbox": [
+    20.55,
+    106.03,
+    21.25,
+    107.15
+   ],
+   "aliases": [
+    "Hải Dương",
+    "Cát Bà",
+    "Đồ Sơn",
+    "Chí Linh"
+   ]
+  },
+  {
+   "id": "hue",
+   "name": "Huế",
+   "osm": [
+    "Huế",
+    "Thừa Thiên Huế",
+    "Thừa Thiên - Huế"
+   ],
+   "bbox": [
+    15.98,
+    107.0,
+    16.75,
+    108.22
+   ],
+   "aliases": [
+    "Thừa Thiên Huế",
+    "Lăng Cô",
+    "A Lưới"
+   ]
+  },
+  {
+   "id": "dng",
+   "name": "Đà Nẵng (+ Quảng Nam)",
+   "osm": [
+    "Đà Nẵng",
+    "Quảng Nam"
+   ],
+   "bbox": [
+    14.9,
+    107.2,
+    16.25,
+    108.75
+   ],
+   "aliases": [
+    "Quảng Nam",
+    "Hội An",
+    "Tam Kỳ",
+    "Mỹ Sơn",
+    "Bà Nà",
+    "Sơn Trà"
+   ]
+  },
+  {
+   "id": "ctho",
+   "name": "Cần Thơ (+ Sóc Trăng, Hậu Giang)",
+   "osm": [
+    "Cần Thơ",
+    "Sóc Trăng",
+    "Hậu Giang"
+   ],
+   "bbox": [
+    9.2,
+    105.25,
+    10.35,
+    106.35
+   ],
+   "aliases": [
+    "Sóc Trăng",
+    "Hậu Giang",
+    "Vị Thanh",
+    "Ninh Kiều"
+   ]
+  },
+  {
+   "id": "caob",
+   "name": "Cao Bằng",
+   "osm": [
+    "Cao Bằng"
+   ],
+   "bbox": [
+    22.35,
+    105.25,
+    23.15,
+    106.85
+   ],
+   "aliases": [
+    "Bản Giốc",
+    "Pác Bó"
+   ]
+  },
+  {
+   "id": "dbien",
+   "name": "Điện Biên",
+   "osm": [
+    "Điện Biên"
+   ],
+   "bbox": [
+    20.85,
+    102.1,
+    22.1,
+    103.65
+   ],
+   "aliases": [
+    "Điện Biên Phủ",
+    "Mường Lay"
+   ]
+  },
+  {
+   "id": "lchau",
+   "name": "Lai Châu",
+   "osm": [
+    "Lai Châu"
+   ],
+   "bbox": [
+    21.65,
+    102.3,
+    22.85,
+    103.95
+   ],
+   "aliases": [
+    "Tam Đường",
+    "Sìn Hồ"
+   ]
+  },
+  {
+   "id": "sla",
+   "name": "Sơn La",
+   "osm": [
+    "Sơn La"
+   ],
+   "bbox": [
+    20.55,
+    103.2,
+    22.05,
+    105.05
+   ],
+   "aliases": [
+    "Mộc Châu",
+    "Tà Xùa"
+   ]
+  },
+  {
+   "id": "lson",
+   "name": "Lạng Sơn",
+   "osm": [
+    "Lạng Sơn"
+   ],
+   "bbox": [
+    21.3,
+    106.05,
+    22.5,
+    107.4
+   ],
+   "aliases": [
+    "Mẫu Sơn",
+    "Đồng Đăng",
+    "Hữu Nghị"
+   ]
+  },
+  {
+   "id": "qninh",
+   "name": "Quảng Ninh",
+   "osm": [
+    "Quảng Ninh"
+   ],
+   "bbox": [
+    20.7,
+    106.4,
+    21.7,
+    108.1
+   ],
+   "aliases": [
+    "Hạ Long",
+    "Móng Cái",
+    "Cẩm Phả",
+    "Uông Bí",
+    "Vân Đồn",
+    "Cô Tô",
+    "Yên Tử"
+   ]
+  },
+  {
+   "id": "thoa",
+   "name": "Thanh Hóa",
+   "osm": [
+    "Thanh Hóa",
+    "Thanh Hoá"
+   ],
+   "bbox": [
+    19.25,
+    104.35,
+    20.7,
+    106.1
+   ],
+   "aliases": [
+    "Sầm Sơn",
+    "Pù Luông"
+   ]
+  },
+  {
+   "id": "nan",
+   "name": "Nghệ An",
+   "osm": [
+    "Nghệ An"
+   ],
+   "bbox": [
+    18.55,
+    103.85,
+    20.05,
+    105.85
+   ],
+   "aliases": [
+    "Vinh",
+    "Cửa Lò",
+    "Quỳnh Lưu"
+   ]
+  },
+  {
+   "id": "htinh",
+   "name": "Hà Tĩnh",
+   "osm": [
+    "Hà Tĩnh"
+   ],
+   "bbox": [
+    17.85,
+    105.1,
+    18.8,
+    106.55
+   ],
+   "aliases": [
+    "Thiên Cầm",
+    "Kỳ Anh",
+    "Hồng Lĩnh"
+   ]
+  },
+  {
+   "id": "tquang",
+   "name": "Tuyên Quang (+ Hà Giang)",
+   "osm": [
+    "Tuyên Quang",
+    "Hà Giang"
+   ],
+   "bbox": [
+    21.45,
+    104.3,
+    23.4,
+    105.65
+   ],
+   "aliases": [
+    "Hà Giang",
+    "Đồng Văn",
+    "Mèo Vạc",
+    "Mã Pí Lèng",
+    "Na Hang"
+   ]
+  },
+  {
+   "id": "lcai",
+   "name": "Lào Cai (+ Yên Bái)",
+   "osm": [
+    "Lào Cai",
+    "Yên Bái"
+   ],
+   "bbox": [
+    21.3,
+    103.5,
+    22.9,
+    105.15
+   ],
+   "aliases": [
+    "Yên Bái",
+    "Sa Pa",
+    "Sapa",
+    "Mù Cang Chải",
+    "Bắc Hà",
+    "Nghĩa Lộ"
+   ]
+  },
+  {
+   "id": "tng",
+   "name": "Thái Nguyên (+ Bắc Kạn)",
+   "osm": [
+    "Thái Nguyên",
+    "Bắc Kạn",
+    "Bắc Cạn"
+   ],
+   "bbox": [
+    21.3,
+    105.45,
+    22.8,
+    106.3
+   ],
+   "aliases": [
+    "Bắc Kạn",
+    "Ba Bể",
+    "Phổ Yên",
+    "Sông Công"
+   ]
+  },
+  {
+   "id": "ptho",
+   "name": "Phú Thọ (+ Vĩnh Phúc, Hòa Bình)",
+   "osm": [
+    "Phú Thọ",
+    "Vĩnh Phúc",
+    "Hòa Bình",
+    "Hoà Bình"
+   ],
+   "bbox": [
+    20.25,
+    104.75,
+    21.75,
+    105.8
+   ],
+   "aliases": [
+    "Vĩnh Phúc",
+    "Hòa Bình",
+    "Việt Trì",
+    "Vĩnh Yên",
+    "Tam Đảo",
+    "Mai Châu",
+    "Đền Hùng"
+   ]
+  },
+  {
+   "id": "bninh",
+   "name": "Bắc Ninh (+ Bắc Giang)",
+   "osm": [
+    "Bắc Ninh",
+    "Bắc Giang"
+   ],
+   "bbox": [
+    20.95,
+    105.85,
+    21.65,
+    107.05
+   ],
+   "aliases": [
+    "Bắc Giang",
+    "Từ Sơn",
+    "Lục Ngạn"
+   ]
+  },
+  {
+   "id": "hyen",
+   "name": "Hưng Yên (+ Thái Bình)",
+   "osm": [
+    "Hưng Yên",
+    "Thái Bình"
+   ],
+   "bbox": [
+    20.25,
+    105.85,
+    21.1,
+    106.7
+   ],
+   "aliases": [
+    "Thái Bình",
+    "Phố Hiến"
+   ]
+  },
+  {
+   "id": "nbinh",
+   "name": "Ninh Bình (+ Hà Nam, Nam Định)",
+   "osm": [
+    "Ninh Bình",
+    "Hà Nam",
+    "Nam Định"
+   ],
+   "bbox": [
+    19.85,
+    105.5,
+    20.75,
+    106.6
+   ],
+   "aliases": [
+    "Hà Nam",
+    "Nam Định",
+    "Phủ Lý",
+    "Tràng An",
+    "Tam Cốc",
+    "Bái Đính",
+    "Hải Hậu"
+   ]
+  },
+  {
+   "id": "qtri",
+   "name": "Quảng Trị (+ Quảng Bình)",
+   "osm": [
+    "Quảng Trị",
+    "Quảng Bình"
+   ],
+   "bbox": [
+    16.25,
+    105.55,
+    18.15,
+    107.45
+   ],
+   "aliases": [
+    "Quảng Bình",
+    "Đồng Hới",
+    "Phong Nha",
+    "Đông Hà",
+    "Cửa Tùng",
+    "Lao Bảo"
+   ]
+  },
+  {
+   "id": "qngai",
+   "name": "Quảng Ngãi (+ Kon Tum)",
+   "osm": [
+    "Quảng Ngãi",
+    "Kon Tum"
+   ],
+   "bbox": [
+    13.95,
+    107.35,
+    15.65,
+    109.15
+   ],
+   "aliases": [
+    "Kon Tum",
+    "Lý Sơn",
+    "Măng Đen",
+    "Dung Quất"
+   ]
+  },
+  {
+   "id": "glai",
+   "name": "Gia Lai (+ Bình Định)",
+   "osm": [
+    "Gia Lai",
+    "Bình Định"
+   ],
+   "bbox": [
+    12.95,
+    107.4,
+    14.75,
+    109.4
+   ],
+   "aliases": [
+    "Bình Định",
+    "Pleiku",
+    "Quy Nhơn",
+    "Kỳ Co",
+    "An Khê"
+   ]
+  },
+  {
+   "id": "dlak",
+   "name": "Đắk Lắk (+ Phú Yên)",
+   "osm": [
+    "Đắk Lắk",
+    "Đăk Lăk",
+    "Phú Yên"
+   ],
+   "bbox": [
+    12.1,
+    107.45,
+    13.75,
+    109.5
+   ],
+   "aliases": [
+    "Phú Yên",
+    "Buôn Ma Thuột",
+    "Tuy Hòa",
+    "Gành Đá Đĩa",
+    "Buôn Đôn"
+   ]
+  },
+  {
+   "id": "khoa",
+   "name": "Khánh Hòa (+ Ninh Thuận)",
+   "osm": [
+    "Khánh Hòa",
+    "Khánh Hoà",
+    "Ninh Thuận"
+   ],
+   "bbox": [
+    11.15,
+    108.55,
+    12.9,
+    109.5
+   ],
+   "aliases": [
+    "Ninh Thuận",
+    "Nha Trang",
+    "Cam Ranh",
+    "Phan Rang",
+    "Vĩnh Hy",
+    "Bình Ba"
+   ]
+  },
+  {
+   "id": "ldong",
+   "name": "Lâm Đồng (+ Đắk Nông, Bình Thuận)",
+   "osm": [
+    "Lâm Đồng",
+    "Đắk Nông",
+    "Đăk Nông",
+    "Bình Thuận"
+   ],
+   "bbox": [
+    10.5,
+    107.1,
+    12.4,
+    109.0
+   ],
+   "aliases": [
+    "Đắk Nông",
+    "Bình Thuận",
+    "Đà Lạt",
+    "Bảo Lộc",
+    "Gia Nghĩa",
+    "Phan Thiết",
+    "Mũi Né",
+    "La Gi"
+   ]
+  },
+  {
+   "id": "dnai",
+   "name": "Đồng Nai (+ Bình Phước)",
+   "osm": [
+    "Đồng Nai",
+    "Bình Phước"
+   ],
+   "bbox": [
+    10.5,
+    106.4,
+    12.3,
+    107.6
+   ],
+   "aliases": [
+    "Bình Phước",
+    "Biên Hòa",
+    "Long Khánh",
+    "Long Thành",
+    "Đồng Xoài",
+    "Nam Cát Tiên"
+   ]
+  },
+  {
+   "id": "tninh",
+   "name": "Tây Ninh (+ Long An)",
+   "osm": [
+    "Tây Ninh",
+    "Long An"
+   ],
+   "bbox": [
+    10.2,
+    105.5,
+    11.8,
+    106.85
+   ],
+   "aliases": [
+    "Long An",
+    "Tân An",
+    "Núi Bà Đen",
+    "Trảng Bàng",
+    "Đức Hòa"
+   ]
+  },
+  {
+   "id": "dthap",
+   "name": "Đồng Tháp (+ Tiền Giang)",
+   "osm": [
+    "Đồng Tháp",
+    "Tiền Giang"
+   ],
+   "bbox": [
+    10.1,
+    105.15,
+    10.95,
+    106.8
+   ],
+   "aliases": [
+    "Tiền Giang",
+    "Mỹ Tho",
+    "Cao Lãnh",
+    "Sa Đéc",
+    "Gò Công"
+   ]
+  },
+  {
+   "id": "vlong",
+   "name": "Vĩnh Long (+ Bến Tre, Trà Vinh)",
+   "osm": [
+    "Vĩnh Long",
+    "Bến Tre",
+    "Trà Vinh"
+   ],
+   "bbox": [
+    9.5,
+    105.75,
+    10.45,
+    106.85
+   ],
+   "aliases": [
+    "Bến Tre",
+    "Trà Vinh"
+   ]
+  },
+  {
+   "id": "agiang",
+   "name": "An Giang (+ Kiên Giang, Phú Quốc)",
+   "osm": [
+    "An Giang",
+    "Kiên Giang"
+   ],
+   "bbox": [
+    9.2,
+    103.8,
+    10.95,
+    105.6
+   ],
+   "aliases": [
+    "Kiên Giang",
+    "Phú Quốc",
+    "Rạch Giá",
+    "Hà Tiên",
+    "Long Xuyên",
+    "Châu Đốc",
+    "Núi Sam"
+   ]
+  },
+  {
+   "id": "cmau",
+   "name": "Cà Mau (+ Bạc Liêu)",
+   "osm": [
+    "Cà Mau",
+    "Bạc Liêu"
+   ],
+   "bbox": [
+    8.5,
+    104.7,
+    9.65,
+    105.9
+   ],
+   "aliases": [
+    "Bạc Liêu",
+    "Đất Mũi",
+    "Năm Căn"
+   ]
+  }
+ ]
+}
