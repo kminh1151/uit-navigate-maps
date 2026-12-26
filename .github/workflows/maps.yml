@@ -61,5 +61,5 @@ jobs:
           ls parts/*/*.zip > /dev/null 2>&1 || { echo "Khong may nao tao duoc goi ban do: giu nguyen ban phat hanh cu"; exit 1; }
           python3 tools/mapgen/build_region.py --merge parts/*/regions.json --out dist
           gh release delete "$TAG" -y --cleanup-tag || true
-          gh release create "$TAG" parts/*/*.zip dist/regions.json --title "Bản đồ $TAG" \
+          gh release create "$TAG" parts/*/*.zip parts/*/*.search.bin dist/regions.json --title "Bản đồ $TAG" \
             --notes "Bản đồ OpenStreetMap 34 tỉnh/thành Việt Nam cho màn hình dẫn đường xe máy. Dữ liệu © OpenStreetMap contributors (ODbL)." --latest
