@@ -1,0 +1,50 @@
+# Tu dong tao goi ban do CA NUOC (34 tinh/thanh + TP.HCM noi thanh cu) tu OpenStreetMap moi thang, dang len GitHub Releases.
+# Chay tay: tab Actions > "Ban do vung" > Run workflow.
+# App: Cai dat > Nguon ban do = <ten-ban>/<ten-repo>   (app tu doi thanh .../releases/latest/download/regions.json)
+name: Ban do vung
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 20 2 * *'   # 03:00 gio VN ngay 2 hang thang (Geofabrik cap nhat moi ngay)
+permissions:
+  contents: write
+env:
+  SHARDS: 5
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: sudo apt-get update && sudo apt-get install -y osmium-tool && pip install osmium numpy
+      - name: Tai du lieu Viet Nam (Geofabrik)
+        run: curl -fL --retry 5 -o vietnam-latest.osm.pbf https://download.geofabrik.de/asia/vietnam-latest.osm.pbf
+      - name: Tao goi ban do (phan ${{ matrix.shard }}/5)
+        run: |
+          TAG=maps-$(date -u +%Y-%m)
+          python3 tools/mapgen/build_region.py --all --shard ${{ matrix.shard }}/$SHARDS --pbf vietnam-latest.osm.pbf \
+            --out dist --work work --base-url https://github.com/${{ github.repository }}/releases/download/$TAG
+      - uses: actions/upload-artifact@v4
+        with: { name: 'maps-${{ matrix.shard }}', path: dist/, retention-days: 3 }
+  publish:
+    needs: build
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: parts }
+      - name: Gop danh muc + dang len Releases
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          TAG=maps-$(date -u +%Y-%m)
+          python3 tools/mapgen/build_region.py --merge parts/*/regions.json --out dist
+          gh release delete "$TAG" -y --cleanup-tag || true
+          gh release create "$TAG" parts/*/*.zip dist/regions.json --title "Bản đồ $TAG" \
+            --notes "Bản đồ OpenStreetMap 34 tỉnh/thành Việt Nam cho màn hình dẫn đường xe máy. Dữ liệu © OpenStreetMap contributors (ODbL)." --latest
