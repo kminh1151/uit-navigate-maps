@@ -11,7 +11,21 @@ permissions:
 env:
   SHARDS: 5
 jobs:
+  fetch:   # tai du lieu 1 lan (Geofabrik hay chan vai may cua GitHub -> thu lai nhieu lan), chia cho 5 may
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Tai du lieu Viet Nam (Geofabrik)
+        run: |
+          for i in $(seq 1 15); do
+            curl -fL --retry 3 --retry-all-errors --retry-delay 10 -o vietnam-latest.osm.pbf https://download.geofabrik.de/asia/vietnam-latest.osm.pbf && break
+            echo "lan $i chua tai duoc, cho 60 s"; sleep 60
+          done
+          test -s vietnam-latest.osm.pbf && ls -l vietnam-latest.osm.pbf
+      - uses: actions/upload-artifact@v4
+        with: { name: pbf, path: vietnam-latest.osm.pbf, retention-days: 1, compression-level: 0 }
   build:
+    needs: fetch
     runs-on: ubuntu-latest
     timeout-minutes: 340
     strategy:
@@ -23,12 +37,8 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       - run: sudo apt-get update && sudo apt-get install -y osmium-tool && pip install osmium numpy
-      - name: Tai du lieu Viet Nam (Geofabrik)
-        run: |
-          for u in https://download.geofabrik.de/asia/vietnam-latest.osm.pbf https://download.openstreetmap.fr/extracts/asia/vietnam-latest.osm.pbf; do
-            curl -fL --retry 6 --retry-all-errors --retry-delay 20 -o vietnam-latest.osm.pbf "$u" && break
-          done
-          test -s vietnam-latest.osm.pbf
+      - uses: actions/download-artifact@v4
+        with: { name: pbf }
       - name: Tao goi ban do (phan ${{ matrix.shard }}/5)
         run: |
           TAG=maps-$(date -u +%Y-%m)
@@ -43,11 +53,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
-        with: { path: parts }
+        with: { path: parts, pattern: 'maps-*' }
       - name: Gop danh muc + dang len Releases
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |
           TAG=maps-$(date -u +%Y-%m)
+          ls parts/*/*.zip > /dev/null 2>&1 || { echo "Khong may nao tao duoc goi ban do: giu nguyen ban phat hanh cu"; exit 1; }
           python3 tools/mapgen/build_region.py --merge parts/*/regions.json --out dist
           gh release delete "$TAG" -y --cleanup-tag || true
           gh release create "$TAG" parts/*/*.zip dist/regions.json --title "Bản đồ $TAG" \
