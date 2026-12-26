@@ -24,7 +24,11 @@ jobs:
         with: { python-version: '3.12' }
       - run: sudo apt-get update && sudo apt-get install -y osmium-tool && pip install osmium numpy
       - name: Tai du lieu Viet Nam (Geofabrik)
-        run: curl -fL --retry 5 -o vietnam-latest.osm.pbf https://download.geofabrik.de/asia/vietnam-latest.osm.pbf
+        run: |
+          for u in https://download.geofabrik.de/asia/vietnam-latest.osm.pbf https://download.openstreetmap.fr/extracts/asia/vietnam-latest.osm.pbf; do
+            curl -fL --retry 6 --retry-all-errors --retry-delay 20 -o vietnam-latest.osm.pbf "$u" && break
+          done
+          test -s vietnam-latest.osm.pbf
       - name: Tao goi ban do (phan ${{ matrix.shard }}/5)
         run: |
           TAG=maps-$(date -u +%Y-%m)
