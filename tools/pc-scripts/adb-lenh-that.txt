@@ -1,0 +1,47 @@
+# ban that: di het 3 buoc chao (Enter = sang o tiep theo)
+sleep 3
+shell input tap 540 2215
+sleep 2
+shell input tap 540 694
+sleep 1
+shell input text "Nguyen"
+shell input keyevent 62
+shell input text "Van"
+shell input keyevent 62
+shell input text "An"
+shell input keyevent 66
+sleep 1
+shell input text "Me"
+shell input keyevent 66
+sleep 1
+shell input text "Tran"
+shell input keyevent 62
+shell input text "Thi"
+shell input keyevent 62
+shell input text "Binh"
+shell input keyevent 66
+sleep 3
+shell input tap 540 1315
+sleep 2
+shell input text "0912345678"
+sleep 1
+shell input keyevent 66
+sleep 1
+shot 33_chao_hoso_dien
+shell input tap 700 2215
+sleep 2
+shot 34_chao_ghepnoi
+shell input tap 700 2215
+sleep 3
+shot 35_vao_app
+shell input tap 540 655
+sleep 3
+shot 36_ghepnoi_xin_quyen
+shell input tap 539 1336
+sleep 5
+shot 37_sau_cho_phep_bt
+sleep 14
+shot 38_quet_xong
+shell input keyevent 4
+sleep 2
+shot 39_dong_bang

@@ -1,0 +1,123 @@
+{
+ "format": "SMAP",
+ "version": 1,
+ "id": "q12",
+ "name": "Quận 12 (gói nhỏ, vừa bộ nhớ trong ESP32)",
+ "osm_date": "2026-12-22",
+ "bbox": [
+  10.8097098,
+  106.5756874,
+  10.9238807,
+  106.7406552
+ ],
+ "segments": 43269,
+ "routable_segments": 42447,
+ "junctions": 36658,
+ "arcs": 81631,
+ "copies": 8,
+ "turns": 216741,
+ "names": 6164,
+ "search_entries": 10172,
+ "areas": 266,
+ "slot_minutes": 15,
+ "conditions": 22,
+ "restrictions": {
+  "ngoai_vung": 318,
+  "khong_ap_dung_xe_may": 1205,
+  "qua_nut": 25,
+  "nut_via_loi": 1,
+  "khong_khop": 6,
+  "dk_khong_doc_duoc": 1,
+  "qua_duong": 6,
+  "qua_duong_khong_khop": 5
+ },
+ "log": {
+  "dieu_kien_dung": 3,
+  "luot_re_co_dieu_kien": 45
+ },
+ "profile": {
+  "speed_kmh": {
+   "trunk": 35,
+   "trunk_link": 28,
+   "primary": 30,
+   "primary_link": 25,
+   "secondary": 27,
+   "secondary_link": 23,
+   "tertiary": 25,
+   "tertiary_link": 21,
+   "unclassified": 22,
+   "residential": 20,
+   "road": 18,
+   "living_street": 12,
+   "service": 14,
+   "track": 10,
+   "path": 8,
+   "footway": 8,
+   "pedestrian": 6
+  },
+  "signal_s": 15.0
+ },
+ "total_bytes": 11773052,
+ "files": [
+  {
+   "name": "seg.bin",
+   "size": 1384624,
+   "crc32": 2707213075
+  },
+  {
+   "name": "geom.bin",
+   "size": 1067596,
+   "crc32": 3620146891
+  },
+  {
+   "name": "junc.bin",
+   "size": 913064,
+   "crc32": 2303590638
+  },
+  {
+   "name": "names.bin",
+   "size": 186178,
+   "crc32": 4271504549
+  },
+  {
+   "name": "grid.bin",
+   "size": 205916,
+   "crc32": 1780579264
+  },
+  {
+   "name": "chnode.bin",
+   "size": 672724,
+   "crc32": 1338134281
+  },
+  {
+   "name": "ch.bin",
+   "size": 6440852,
+   "crc32": 1862215112
+  },
+  {
+   "name": "conds.bin",
+   "size": 1864,
+   "crc32": 920185701
+  },
+  {
+   "name": "cc.bin",
+   "size": 81651,
+   "crc32": 1907744242
+  },
+  {
+   "name": "search.bin",
+   "size": 614263,
+   "crc32": 2883824299
+  },
+  {
+   "name": "area.bin",
+   "size": 50040,
+   "crc32": 2059114499
+  },
+  {
+   "name": "ovw.bin",
+   "size": 154280,
+   "crc32": 1126544795
+  }
+ ]
+}

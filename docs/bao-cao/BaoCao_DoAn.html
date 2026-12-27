@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Báo cáo đồ án – UIT Navigate: Màn hình dẫn đường xe máy</title>
+<style>
+  :root { --ink:#111827; --sub:#4b5563; --line:#e5e7eb; --brand:#0f766e; --bg:#f8fafc; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family: "Segoe UI", Roboto, Inter, Arial, sans-serif; color:var(--ink); background:#fff; line-height:1.6; font-size:16px; }
+  header { background:linear-gradient(135deg,#0f766e,#115e59); color:#fff; padding:48px 24px 40px; }
+  header .wrap { max-width:1100px; margin:0 auto; }
+  header h1 { margin:0 0 8px; font-size:34px; line-height:1.25; }
+  header p { margin:4px 0; opacity:.92; }
+  nav { position:sticky; top:0; z-index:5; background:#fff; border-bottom:1px solid var(--line); }
+  nav .wrap { max-width:1100px; margin:0 auto; padding:10px 24px; display:flex; flex-wrap:wrap; gap:6px 18px; font-size:14px; }
+  nav a { color:var(--brand); text-decoration:none; font-weight:600; }
+  main { max-width:1100px; margin:0 auto; padding:8px 24px 80px; }
+  section { padding-top:28px; }
+  h2 { font-size:26px; margin:28px 0 12px; padding-bottom:6px; border-bottom:3px solid var(--brand); }
+  h3 { font-size:19px; margin:24px 0 8px; }
+  p, li { color:#1f2937; }
+  table { border-collapse:collapse; width:100%; margin:10px 0 18px; font-size:14.5px; }
+  th, td { border:1px solid var(--line); padding:7px 10px; text-align:left; vertical-align:top; }
+  th { background:#f1f5f9; }
+  code { font-family: Consolas, "DejaVu Sans Mono", monospace; background:#f1f5f9; padding:1px 5px; border-radius:4px; font-size:13.5px; }
+  figure { margin:16px 0 24px; }
+  figure img { width:100%; border:1px solid var(--line); border-radius:8px; background:#fff; }
+  figcaption { color:var(--sub); font-size:14px; margin-top:6px; }
+  .grid { display:grid; gap:14px; }
+  .g2 { grid-template-columns:repeat(2,1fr); }
+  .g3 { grid-template-columns:repeat(3,1fr); }
+  .g5 { grid-template-columns:repeat(5,1fr); }
+  .grid figure { margin:0; }
+  .card { border:1px solid var(--line); border-radius:10px; padding:14px 16px; background:var(--bg); }
+  .card h4 { margin:0 0 6px; font-size:16px; }
+  .card ul { margin:6px 0 0; padding-left:20px; }
+  .kpi { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:14px 0; }
+  .kpi div { border:1px solid var(--line); border-radius:10px; padding:12px; background:#f0fdfa; }
+  .kpi b { display:block; font-size:24px; color:var(--brand); }
+  .kpi span { font-size:13px; color:var(--sub); }
+  video { width:100%; max-width:420px; border-radius:12px; border:1px solid var(--line); display:block; }
+  .note { border-left:4px solid #f59e0b; background:#fffbeb; padding:10px 14px; border-radius:6px; font-size:14.5px; }
+  .files li { font-family: Consolas, monospace; font-size:14px; }
+  @media (max-width:800px){ .g3,.g5,.kpi{ grid-template-columns:repeat(2,1fr);} .g2{grid-template-columns:1fr;} }
+  @media print { nav { display:none; } header { -webkit-print-color-adjust:exact; print-color-adjust:exact; } section { break-inside:avoid-page; } }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>UIT Navigate – Màn hình dẫn đường xe máy</h1>
+  <p>Đồ án môn Thiết kế hệ thống nhúng · Trường Đại học Công nghệ Thông tin (UIT) – ĐHQG TP.HCM</p>
+  <p>Sinh viên: <b>Bùi Quang Minh Khôi</b> · MSSV <b>24520853</b></p>
+  <p>Mã nguồn: <a style="color:#fff" href="https://github.com/kminh1151/uit-navigate-maps">github.com/kminh1151/uit-navigate-maps</a></p>
+</div></header>
+<nav><div class="wrap">
+  <a href="#gioithieu">1. Giới thiệu</a><a href="#tinhnang">2. Tính năng</a><a href="#phancung">3. Phần cứng</a><a href="#schematic">4. Schematic</a>
+  <a href="#datapath">5. Datapath</a><a href="#truyen">6. Truyền dữ liệu</a><a href="#thuattoan">7. Dẫn đường</a><a href="#manhinh">8. Ảnh màn hình xe</a>
+  <a href="#app">9. App + video</a><a href="#kiemthu">10. Kiểm thử</a><a href="#hanche">11. Hạn chế</a><a href="#thumuc">12. Thư mục</a>
+</div></nav>
+<main>
+
+<section id="gioithieu">
+<h2>1. Giới thiệu</h2>
+<p>Hệ thống là một màn hình dẫn đường gắn trên tay lái xe máy. Màn hình chỉ đường rẽ bằng bản đồ <b>offline</b> nằm trên thẻ nhớ, không cần 4G. Đi lệch thì có đường mới ngay. Khi xe ngã, hệ thống đếm ngược 30 giây, nếu người lái không hủy thì điện thoại gửi SMS kèm vị trí xe cho người thân.</p>
+<p>Hệ thống gồm 3 khối:</p>
+<ul>
+  <li><b>Node 2 – hộp trên tay lái:</b> ESP32-S3 N16R8, màn 4" cảm ứng 480×320, module thẻ micro SD chứa bản đồ, GPS NEO-6M, quang trở tự đổi giao diện ngày / đêm, còi.</li>
+  <li><b>Node 1 – hộp dưới yên:</b> ESP32-C3-DevKitM-1, cảm biến GY-521 (MPU6050) phát hiện ngã, Bluetooth với điện thoại, còi dự phòng. Node 1 cấp điện 5 V cho node 2 qua cáp mạng.</li>
+  <li><b>App Android "UIT Navigate"</b> (Flutter + Kotlin + C++): tìm địa điểm (offline + online), lưu 10 điểm đến, tính sẵn <b>bảng chỉ đường</b> rồi ghi vào thẻ nhớ, tải bản đồ, gửi SMS khi có SOS.</li>
+</ul>
+<p>Hai node nối với nhau bằng <b>bus CAN 500 kbit/s</b> qua cáp mạng Cat6 (yêu cầu của đề bài).</p>
+<figure><img src="so_do/01_so_do_khoi.png" alt="Sơ đồ khối"><figcaption>Hình 1. Sơ đồ khối hệ thống (bản vector: <code>so_do/01_so_do_khoi.svg</code>).</figcaption></figure>
+</section>
+
+<section id="tinhnang">
+<h2>2. Tính năng</h2>
+<div class="grid g3">
+  <div class="card"><h4>Màn hình xe (node 2)</h4><ul>
+    <li>Bản đồ TP.HCM offline vẽ trực tiếp từ thẻ nhớ; tuyến màu xanh, vị trí xe là chấm xanh viền trắng</li>
+    <li>Chỉ dẫn tiếng Việt: rẽ trái / phải / chếch / gắt, vòng xoay lối ra thứ mấy, quay đầu, tên đường, khoảng cách tới chỗ rẽ</li>
+    <li>Đi lệch: tra bảng chỉ đường → có tuyến mới ngay (không tính lại trên chip)</li>
+    <li>Nút ĐIỂM: 10 ô số 1–10 → bảng xác nhận tên → "Đúng, đi"</li>
+    <li>Nút + / −: phóng to / thu nhỏ tối đa 5 nấc mỗi phía; tự đổi mức zoom theo tốc độ</li>
+    <li>Nút TUYẾN: xem toàn tuyến còn lại</li>
+    <li>Tự đổi giao diện ngày / đêm theo quang trở</li>
+    <li>Thanh dưới: góc nghiêng xe, giờ, km còn lại, phút còn lại, giờ tới nơi, Bluetooth, CAN, GPS</li>
+    <li>Nút SOS cảm ứng: giữ 3 giây để gọi cứu</li>
+    <li>Quản lý bản đồ trên thẻ, bật Wi-Fi nhận bản đồ</li>
+    <li>Bảo vệ nhiệt: giảm đèn nền ≥ 70 °C, tắt màn ≥ 80 °C (SOS vẫn chạy)</li>
+  </ul></div>
+  <div class="card"><h4>Cảm biến + liên lạc (node 1)</h4><ul>
+    <li>Phát hiện ngã xe bằng MPU6050 (gia tốc + con quay), 3 mức nhạy</li>
+    <li>Đếm ngược 30 s (chỉnh được) trên màn xe + còi, chạm "TÔI ỔN – HỦY" để hủy</li>
+    <li>Hết giờ → báo app gửi SMS + gọi điện người thân</li>
+    <li>Gửi con quay 25 lần/giây cho node 2 để chạy mù khi mất GPS (hầm, gầm cầu)</li>
+    <li>Bluetooth 5 với điện thoại: ghép bằng mã 6 số hiện trên màn xe, sau đó tự kết nối bằng token</li>
+    <li>Còi dự phòng kêu khi đứt cáp CAN mà đang SOS</li>
+    <li>Cấp nguồn 5 V cho cả hệ thống từ sạc dự phòng</li>
+  </ul></div>
+  <div class="card"><h4>App UIT Navigate</h4><ul>
+    <li>Tab Thiết bị: tín hiệu, độ trễ, trạng thái màn, nguồn, độ nghiêng xe, đang dẫn đường tới đâu, nhật ký</li>
+    <li>Tab Đi đâu: 10 ô điểm đến, trạng thái từng ô so với thẻ (Đã có trên thẻ / Mới, chưa chép / Sẽ xóa)</li>
+    <li>Tìm địa điểm bằng tên (vd "công viên gia định"): tìm trong bản đồ offline và tìm online (Photon / Nominatim), gộp kết quả trùng</li>
+    <li>Chép vào thẻ: đọc bản đồ từ thẻ, tính bảng chỉ đường bằng C++ (FFI), ghi + kiểm CRC</li>
+    <li>Tab Bản đồ: tải vùng (34 tỉnh/thành) từ GitHub Releases, chép vào thẻ, xóa vùng cũ</li>
+    <li>Tab Người thân: tối đa 3 người, người 1 hiện trên màn SOS</li>
+    <li>Tab Cài đặt: hồ sơ, thời gian chờ SOS, độ nhạy, hiệu chuẩn, chế độ trình diễn</li>
+    <li>SMS SOS gửi qua mạng di động thường, không cần 4G/5G</li>
+  </ul></div>
+</div>
+</section>
+
+<section id="phancung">
+<h2>3. Phần cứng</h2>
+<h3>3.1. Linh kiện</h3>
+<table>
+<tr><th>Khối</th><th>Linh kiện</th><th>Vai trò</th></tr>
+<tr><td rowspan="9">Node 2</td><td>ESP32-S3-DevKitC-1 N16R8</td><td>Vi điều khiển chính: 2 nhân 240 MHz, flash 16 MB, PSRAM 8 MB, Wi-Fi, CAN (TWAI)</td></tr>
+<tr><td>Màn 4" SPI ST7796S 480×320 + cảm ứng điện trở XPT2046</td><td>Hiển thị + nút bấm cảm ứng (bấm được khi mưa, đeo găng)</td></tr>
+<tr><td>Module thẻ micro SD + thẻ 16 GB</td><td>Chứa bản đồ (~100 MB / vùng) và bảng chỉ đường</td></tr>
+<tr><td>GPS NEO-6M V2 (u-blox) + anten gốm</td><td>Vị trí, tốc độ, hướng Doppler, 5 Hz (firmware cũng nhận ATGM336H 10 Hz)</td></tr>
+<tr><td>SN65HVD230</td><td>Bộ thu phát CAN 3,3 V</td></tr>
+<tr><td>Quang trở GL5528 + điện trở 10 kΩ</td><td>Đo ánh sáng → tự đổi giao diện ngày / đêm</td></tr>
+<tr><td>Còi 5 V + BC337 + 1 kΩ + 1N4148</td><td>Còi chính (cảnh báo ngã, SOS)</td></tr>
+<tr><td>Tụ 220 µF + 104</td><td>Lọc nguồn ray 5 V</td></tr>
+<tr><td>Breadboard 400 lỗ, dây cắm</td><td>Lắp ráp không hàn</td></tr>
+<tr><td rowspan="6">Node 1</td><td>ESP32-C3-DevKitM-1</td><td>RISC-V 160 MHz, BLE 5, CAN (TWAI)</td></tr>
+<tr><td>GY-521 (MPU6050)</td><td>Gia tốc + con quay: phát hiện ngã, chạy mù trong hầm</td></tr>
+<tr><td>SN65HVD230</td><td>Bộ thu phát CAN</td></tr>
+<tr><td>Còi 5 V + BC337 + 1 kΩ + 1N4148</td><td>Còi dự phòng</td></tr>
+<tr><td>Tụ 220 µF + 104</td><td>Lọc nguồn</td></tr>
+<tr><td>Sạc dự phòng 5 V + cáp USB-C</td><td>Nguồn cho cả hệ thống</td></tr>
+<tr><td>Chung</td><td>Cáp mạng Cat6 3 m</td><td>CAN (đôi cam–trắng) + 5 V (đôi xanh dương) + GND (đôi nâu)</td></tr>
+</table>
+<h3>3.2. Vì sao chọn ESP32-S3 + ESP32-C3</h3>
+<p>Node 2 cần khung hình 300 KB (480×320×2 byte), bộ đệm trang bản đồ 3 MB và chỗ cho bảng chỉ đường 2,1 MB. Các con số này vượt xa RAM của STM32F103 (20 KB) và STM32F4 (128–192 KB, không có PSRAM). ESP32-S3 có PSRAM 8 MB, CAN tích hợp và Wi-Fi để nhận bản đồ. ESP32-C3 có sẵn BLE 5 và CAN, nên không cần thêm module Bluetooth rời. Cả hai dùng chung một bộ công cụ (PlatformIO / Arduino-ESP32), và tổng giá MCU rẻ nhất trong các phương án đã so sánh.</p>
+<h3>3.3. Nguồn</h3>
+<p>Sạc dự phòng 5 V → cáp USB-C (để nguyên, không cắt) → ESP32-C3 → chân <b>5Vout</b> → ray đỏ node 1 → đôi xanh dương của cáp Cat6 → ray đỏ node 2. Ray đỏ node 2 cấp cho 5Vin của ESP32-S3, VCC màn hình, VCC module thẻ nhớ và còi. Chân 5Vin của ESP32-S3 chỉ nhận điện vào: cắm USB máy tính vào node 2 thì chỉ ESP32-S3 sáng, màn vẫn tối.</p>
+<p class="note">Bài học khi lắp: màn sọc, màn trắng và lỗi "không nhận thẻ nhớ" đều do nguồn hoặc dây GND tiếp xúc kém, không phải do chương trình. Phải cấp đủ dòng từ node 1 và cắm chắc dây GND.</p>
+</section>
+
+<section id="schematic">
+<h2>4. Schematic</h2>
+<p>Các dây cùng tên nhãn được nối với nhau. Bản vector nằm trong <code>so_do/*.svg</code>.</p>
+<figure><img src="so_do/04_schematic_node2.png" alt="Schematic node 2"><figcaption>Hình 2. Schematic node 2 (ESP32-S3).</figcaption></figure>
+<table>
+<tr><th>Thiết bị</th><th>Chân thiết bị → ESP32-S3</th><th>Bus</th></tr>
+<tr><td>Màn ST7796S</td><td>CS→10, RESET→14, DC/RS→9, SDI(MOSI)→11, SCK→12, LED→21 (PWM 5 kHz), VCC→5 V, SDO để trống</td><td>SPI2 40 MHz</td></tr>
+<tr><td>Cảm ứng XPT2046</td><td>T_CLK→12, T_DIN→11, T_DO→13, T_CS→1, T_IRQ→2</td><td>SPI2 (chung)</td></tr>
+<tr><td>Thẻ micro SD</td><td>SCK→39, MOSI→40, MISO→41, CS→42, VCC→5 V</td><td>SPI3 riêng</td></tr>
+<tr><td>GPS NEO-6M</td><td>TX→18 (RX của chip), RX→17 (TX của chip), VCC→3,3 V</td><td>UART1 115200</td></tr>
+<tr><td>SN65HVD230</td><td>CTX→5, CRX→6, 3V3, CANH/CANL → cáp</td><td>TWAI 500 kbit/s</td></tr>
+<tr><td>Quang trở</td><td>3,3 V – GL5528 – GPIO4 – 10 kΩ – GND</td><td>ADC1_CH3</td></tr>
+<tr><td>Còi</td><td>GPIO7 → 1 kΩ → B (BC337), C → còi −, còi + → 5 V, 1N4148 song song còi</td><td>GPIO</td></tr>
+</table>
+<figure><img src="so_do/05_schematic_node1.png" alt="Schematic node 1"><figcaption>Hình 3. Schematic node 1 (ESP32-C3).</figcaption></figure>
+<table>
+<tr><th>Thiết bị</th><th>Chân thiết bị → ESP32-C3</th><th>Bus</th></tr>
+<tr><td>GY-521</td><td>SDA→6, SCL→7, VCC→3,3 V</td><td>I2C</td></tr>
+<tr><td>SN65HVD230</td><td>CTX→4, CRX→5, 3V3</td><td>TWAI 500 kbit/s</td></tr>
+<tr><td>Còi dự phòng</td><td>GPIO3 → 1 kΩ → BC337 (giống node 2)</td><td>GPIO</td></tr>
+<tr><td>Cáp Cat6</td><td>xanh dương + xanh nhạt = +5 V, nâu + hồng = GND, cam = CANH, trắng = CANL (cùng một đôi xoắn), xanh lá bỏ</td><td>—</td></tr>
+</table>
+<p>Hai đầu bus CAN mỗi đầu có 1 điện trở 120 Ω (có sẵn trên module). Khi nối đủ, đo giữa CANH và CANL được khoảng 60 Ω.</p>
+</section>
+
+<section id="datapath">
+<h2>5. Datapath</h2>
+<figure><img src="so_do/02_datapath.png" alt="Datapath"><figcaption>Hình 4. Ba đường dữ liệu: bản đồ, điểm đến, dẫn đường thời gian thực.</figcaption></figure>
+<h3>5.1. Bản đồ</h3>
+<p>Mỗi tháng, GitHub Actions tải dữ liệu OpenStreetMap Việt Nam từ Geofabrik. Bộ công cụ <code>tools/mapgen</code> lọc đường xe máy đi được (bỏ cao tốc, đường cấm xe máy; giữ hẻm, đường một chiều, cấm rẽ, cấm theo giờ). Sau đó <code>ch_build.cpp</code> dựng đồ thị Contraction Hierarchies, rồi đóng gói 34 tỉnh/thành và đăng lên Releases. App tải gói vùng khi có Wi-Fi, kiểm CRC-32 từng file theo <code>manifest.json</code>, rồi chép vào thẻ ở <code>maps/&lt;vùng&gt;/</code>. Gói TP.HCM có 533.112 nút đồ thị, khoảng 100 MB.</p>
+<h3>5.2. Điểm đến (bảng chỉ đường)</h3>
+<p>Người dùng lưu tối đa 10 điểm trong app. Khi bấm "Chép vào thẻ", app đọc các file bản đồ từ chính thẻ đó. Hàm C++ <code>buildDestTable</code> (gọi qua dart:ffi) chạy Dijkstra <b>ngược</b> từ điểm đến trên đồ thị gốc. Kết quả là, với <b>mọi</b> giao lộ trong vùng, ta biết giao lộ kế tiếp trên đường nhanh nhất và thời gian còn lại, mỗi nút gói vào 4 byte. Một điểm đến mất khoảng 0,5 s trên máy tính và cho file <code>NN.tbl</code> 2,1 MB.</p>
+<h3>5.3. Dẫn đường trên node 2</h3>
+<p>GPS (UART) → bộ đọc NMEA → <code>Navigator</code> khớp vị trí vào đường và kiểm đi lệch → khi cần tuyến mới thì <b>tra bảng</b>: đi theo con trỏ "nút kế" từ giao lộ hiện tại tới đích, mất 0,2–0,8 ms → <code>drawScreen</code> vẽ bản đồ (đọc trang 4 KB từ thẻ qua bộ đệm 3 MB trong PSRAM) vào khung hình → đẩy ra màn qua SPI 40 MHz, khoảng 32 ms một khung.</p>
+<p class="note">Thiết kế trước đây cho ESP32 tự tìm đường. Trên bản đồ TP.HCM, một lần tìm đường có thể mất hơn 8 s nên bộ giám sát (watchdog) khởi động lại chip. Bản hiện tại bỏ hẳn việc tìm đường trên chip: điện thoại tính sẵn, màn hình chỉ đọc bảng.</p>
+</section>
+
+<section id="truyen">
+<h2>6. Cách truyền dữ liệu</h2>
+<figure><img src="so_do/03_truyen_du_lieu.png" alt="Truyền dữ liệu"><figcaption>Hình 5. Trình tự trao đổi dữ liệu và định dạng khung BLE / CAN / thẻ nhớ.</figcaption></figure>
+<h3>6.1. BLE (app ↔ node 1)</h3>
+<p>Dịch vụ GATT 0xFFE0, đặc tính 0xFFE1. Dữ liệu là một luồng byte chia khung <code>[0xA5][type][len][payload][CRC-8 (đa thức 0x07)]</code>. Bên nhận tự đồng bộ lại khi mất byte hoặc sai CRC.</p>
+<table>
+<tr><th>Hướng</th><th>Khung</th><th>Nội dung</th></tr>
+<tr><td>app → node 1</td><td>0x01 TIME · 0x04 LOC · 0x05 CONTACT · 0x06 PROFILE · 0x07 SOS_ACK · 0x08 CMD · 0x09 CFG · 0x0A PING · 0x0B AUTH · 0x0D MAP</td><td>giờ, GPS điện thoại (dự phòng), người thân, hồ sơ, xác nhận đã gửi SMS, lệnh (hủy, an toàn, hiệu chuẩn…), cấu hình SOS, xác thực, lệnh bản đồ</td></tr>
+<tr><td>node 1 → app</td><td>0x81 STATUS · 0x82 EVENT · 0x83 SOS_REQ · 0x84 BIKE · 0x85 NAVSTAT · 0x86 MAPSTAT · 0x88 WIFI · 0x89 MAPITEM · 0x8A PONG · 0x8B AUTH_RESULT</td><td>trạng thái SOS / nghiêng / nhiệt, sự kiện ngã, yêu cầu gửi SOS, vị trí xe, trạng thái dẫn đường, danh sách bản đồ trên thẻ, thông tin Wi-Fi</td></tr>
+</table>
+<h3>6.2. CAN (node 1 ↔ node 2)</h3>
+<p>CAN 2.0A, 500 kbit/s. Mọi trạng thái được gửi lại định kỳ nên không cần hỏi lại. Gói dài được chia mảnh kiểu ISO-TP (tối đa 16 × 7 byte). Tải bus đo được khoảng 1,2 %. Khung SOS có ID nhỏ nhất nên được ưu tiên cao nhất.</p>
+<table>
+<tr><th>ID</th><th>Hướng</th><th>Chu kỳ</th><th>Nội dung</th></tr>
+<tr><td>0x080 SOS_STATE</td><td>N1→N2</td><td>4 Hz + khi đổi</td><td>trạng thái SOS, giây còn lại, lý do, giờ đã gửi</td></tr>
+<tr><td>0x081 SOS_CMD</td><td>N2→N1</td><td>khi chạm</td><td>nút SOS cảm ứng, HỦY, AN TOÀN</td></tr>
+<tr><td>0x0F0 / 0x0F1</td><td>N1 / N2</td><td>5 Hz</td><td>heartbeat (mất 1 s → báo mất kết nối)</td></tr>
+<tr><td>0x100 IMU</td><td>N1→N2</td><td>25 Hz</td><td>tốc độ đổi hướng (chạy mù khi mất GPS)</td></tr>
+<tr><td>0x110 / 0x111 / 0x112</td><td>N1→N2</td><td>5 / 1 / 1 Hz</td><td>cảm biến (nghiêng, nhiệt, ngã); mã ghép app; giờ</td></tr>
+<tr><td>0x200 / 0x201</td><td>N2→N1</td><td>5 Hz</td><td>GPS của xe: vị trí; tốc độ, hướng, sai số, số vệ tinh</td></tr>
+<tr><td>0x202 NAV_STAT</td><td>N2→N1</td><td>1 Hz + khi đổi</td><td>trạng thái dẫn đường, chỉ dẫn, m tới chỗ rẽ, km còn lại, phút</td></tr>
+<tr><td>0x302 CONTACT</td><td>N1→N2</td><td>khi đổi + 10 s</td><td>tên + số điện thoại người thân 1</td></tr>
+<tr><td>0x310 / 0x311 / 0x312 / 0x313</td><td>N1↔N2</td><td>khi có / 2 s / 5 s / 2 s</td><td>lệnh bản đồ / trạng thái bản đồ / Wi-Fi / danh sách bản đồ trên thẻ</td></tr>
+</table>
+<h3>6.3. Thẻ nhớ</h3>
+<p>Bản đồ và điểm đến đi theo thẻ nhớ: rút thẻ khỏi màn, cắm vào điện thoại, app ghi, rồi cắm lại vào màn. Lý do là bảng chỉ đường 2,1 MB / điểm, quá lớn để gửi qua BLE (10–30 KB/s) và CAN.</p>
+<ul>
+  <li><code>maps/&lt;vùng&gt;/dest/list.txt</code>: mỗi dòng là <code>số ô ⇥ vĩ độ×10⁷ ⇥ kinh độ×10⁷ ⇥ tên</code>. Dòng đầu <code>#map ⇥ CRC của ch.bin</code> để biết bảng còn khớp bản đồ hay không.</li>
+  <li><code>maps/&lt;vùng&gt;/dest/01.tbl … 10.tbl</code>: đầu file 64 byte ("SMDT", khóa bản đồ, số nút, tọa độ đích…), sau đó mỗi nút 4 byte.</li>
+  <li>Thứ tự ghi an toàn: ghi bảng → đọc lại kiểm CRC-32 → xóa bảng của ô đã bỏ → ghi <code>list.txt</code> sau cùng. Node 2 kiểm khóa bản đồ trước khi dùng bảng.</li>
+</ul>
+</section>
+
+<section id="thuattoan">
+<h2>7. Thuật toán dẫn đường</h2>
+<ul>
+  <li><b>Đồ thị theo cung:</b> mỗi nút là một chiều của một đoạn đường, cạnh là một lần rẽ. Cách này biểu diễn được cấm rẽ và chi phí rẽ (phải 3 s, trái 8 s, quay đầu 30 s, đèn đỏ +15 s). Cấm rẽ theo giờ chia ô 15 phút.</li>
+  <li><b>Bảng chỉ đường (next-hop table):</b> Dijkstra ngược một lần từ đích trên đồ thị gốc. Điểm bắt đầu dò là các đoạn đường gần đích (bán kính 80 m, không có thì 400 m), cùng cách chọn như khi tìm đường thường. Kết quả kiểm trên máy tính: tuyến tra bảng giống hệt tuyến tìm đường thật ở 6 điểm xuất phát (cùng km, thời gian, chỉ dẫn).</li>
+  <li><b>Chọn điểm xuất phát:</b> chọn đoạn đường xe <i>đang đi</i>, chấm theo khoảng cách + lệch hướng Doppler, rồi lấy điểm có tổng (chi phí vào đoạn + thời gian còn lại trong bảng) nhỏ nhất.</li>
+  <li><b>Phát hiện đi lệch</b> (giữ nguyên từ bản trước): lọc vị trí theo vận tốc Doppler, đo quãng đường bằng Doppler để chống nhiễu đa đường, và 6 dấu hiệu lệch: rẽ nhầm tại ngã rẽ, bằng chứng tích lũy theo mỗi 5 m, đi ngược chiều, quá xa (&gt; 60 m), dừng lâu trên cầu vượt, chạy vòng bùng binh. Kết luận lệch chỉ khi <b>hình dạng</b> đường đi khác tuyến. Mất GPS thì chạy mù tối đa 30 s bằng con quay của node 1.</li>
+</ul>
+</section>
+
+<section id="manhinh">
+<h2>8. Ảnh demo màn hình xe (480×320)</h2>
+<p>Các ảnh dưới đây do chính mã giao diện của firmware vẽ ra, trên bản đồ và tuyến TP.HCM thật (công cụ <code>sim/ui/screens.cpp</code>). Màn thật hiển thị y như vậy vì dùng cùng mã vẽ.</p>
+<div class="grid g3">
+  <figure><img src="anh_man_hinh_xe/01_dan_duong_ngay.png"><figcaption>Dẫn đường – ban ngày</figcaption></figure>
+  <figure><img src="anh_man_hinh_xe/02_dan_duong_dem.png"><figcaption>Dẫn đường – ban đêm</figcaption></figure>
+  <figure><img src="anh_man_hinh_xe/03_vong_xoay.png"><figcaption>Vòng xoay, lối ra thứ 2</figcaption></figure>
+  <figure><img src="anh_man_hinh_xe/04_tinh_lai.png"><figcaption>Đi lệch → tuyến mới</figcaption></figure>
+  <figure><img src="anh_man_hinh_xe/05_toan_tuyen.png"><figcaption>Nút TUYẾN: xem toàn tuyến</figcaption></figure>
+  <figure><img src="anh_man_hinh_xe/07_chon_diem_1_10.png"><figcaption>Nút ĐIỂM: chọn ô 1–10</figcaption></figure>
+  <figure><img src="anh_man_hinh_xe/07b_chon_diem_1_10_dem.png"><figcaption>Chọn ô – ban đêm</figcaption></figure>
+  <figure><img src="anh_man_hinh_xe/07c_xac_nhan_diem.png"><figcaption>Bảng xác nhận tên điểm</figcaption></figure>
+  <figure><img src="anh_man_hinh_xe/07d_nap_bang_chi_duong.png"><figcaption>Đang nạp bảng chỉ đường</figcaption></figure>
+  <figure><img src="anh_man_hinh_xe/10_phong_to_5_5.png"><figcaption>Phóng to 5/5</figcaption></figure>
+  <figure><img src="anh_man_hinh_xe/11_thu_nho_5_5.png"><figcaption>Thu nhỏ 5/5</figcaption></figure>
+  <figure><img src="anh_man_hinh_xe/09_mat_gps.png"><figcaption>Mất GPS (biểu tượng đỏ)</figcaption></figure>
+  <figure><img src="anh_man_hinh_xe/06_sos_dem_nguoc.png"><figcaption>Phát hiện ngã – đếm ngược</figcaption></figure>
+  <figure><img src="anh_man_hinh_xe/12_sos_da_gui.png"><figcaption>Đã gửi SOS</figcaption></figure>
+  <figure><img src="anh_man_hinh_xe/08_quan_ly_ban_do.png"><figcaption>Bản đồ trên thẻ + Wi-Fi</figcaption></figure>
+</div>
+</section>
+
+<section id="app">
+<h2>9. App UIT Navigate – ảnh và video demo</h2>
+<div class="grid g2" style="align-items:start">
+  <div>
+    <video src="demo-app-diem-den.mp4" controls preload="metadata"></video>
+    <p style="font-size:14px;color:#4b5563">Video 60 s (<code>demo-app-diem-den.mp4</code>), quay bằng bản trình diễn của app (giả lập thẻ nhớ): mở tab Đi đâu → thêm "Công viên Gia Định" vào ô 4 → Chép vào thẻ → ô 4 thành "Đã có trên thẻ" → menu đổi tên / xóa.</p>
+  </div>
+  <div class="card"><h4>Luồng thêm điểm đến</h4><ol>
+    <li>Tab <b>Đi đâu</b> → bấm <b>Thêm</b> ở ô trống</li>
+    <li>Gõ tên nơi cần đến (không cần đủ địa chỉ), chọn kết quả</li>
+    <li>Đặt tên ngắn (vd "Nhà", "Trường") → <b>Lưu vào ô N</b></li>
+    <li>Rút thẻ ở màn xe, cắm vào điện thoại → <b>Chép vào thẻ</b></li>
+    <li>Cắm lại thẻ vào màn → bấm <b>ĐIỂM</b> → chọn số → <b>Đúng, đi</b></li>
+  </ol><p style="font-size:14px">Xóa hoặc đổi điểm: bấm ⋮ ở ô đó, rồi Chép vào thẻ lại.</p></div>
+</div>
+<div class="grid g5" style="margin-top:16px">
+  <figure><img src="anh_app/01_thiet_bi.png"><figcaption>Thiết bị</figcaption></figure>
+  <figure><img src="anh_app/03_di_dau_10_o.png"><figcaption>Đi đâu: 10 ô</figcaption></figure>
+  <figure><img src="anh_app/04_tim_dia_diem.png"><figcaption>Tìm địa điểm</figcaption></figure>
+  <figure><img src="anh_app/11_dat_ten_o_4.png"><figcaption>Đặt tên ô</figcaption></figure>
+  <figure><img src="anh_app/12_moi_chua_chep.png"><figcaption>Mới, chưa chép</figcaption></figure>
+  <figure><img src="anh_app/13_dang_doc_ban_do.png"><figcaption>Đang chép vào thẻ</figcaption></figure>
+  <figure><img src="anh_app/14_chep_xong.png"><figcaption>Chép xong</figcaption></figure>
+  <figure><img src="anh_app/15_menu_o_diem.png"><figcaption>Đổi tên / xóa</figcaption></figure>
+  <figure><img src="anh_app/05_ban_do.png"><figcaption>Bản đồ trên thẻ</figcaption></figure>
+  <figure><img src="anh_app/07_nguoi_than.png"><figcaption>Người thân</figcaption></figure>
+  <figure><img src="anh_app/08_cai_dat.png"><figcaption>Cài đặt</figcaption></figure>
+  <figure><img src="anh_app/09_cai_dat_duoi.png"><figcaption>Cài đặt (tiếp)</figcaption></figure>
+  <figure><img src="anh_app/10_canh_bao_nga.png"><figcaption>Cảnh báo ngã trên app</figcaption></figure>
+</div>
+</section>
+
+<section id="kiemthu">
+<h2>10. Kiểm thử</h2>
+<div class="kpi">
+  <div><b>65 / 65</b><span>kiểm thử lõi: CAN, phát hiện ngã, SOS, giao thức BLE, NMEA, CRC</span></div>
+  <div><b>83 / 83</b><span>đồng mô phỏng toàn hệ thống: app ↔ node 1 ↔ CAN ↔ node 2 trên bản đồ thật</span></div>
+  <div><b>200 / 200</b><span>chuyến mô phỏng (2.354 km) đều tới đích, cả khi rẽ nhầm, quay đầu</span></div>
+  <div><b>0,2–0,8 ms</b><span>lấy tuyến từ bảng chỉ đường (trước: tìm đường tới 8 s)</span></div>
+</div>
+<table>
+<tr><th>Hạng mục</th><th>Kết quả</th></tr>
+<tr><td>Phát hiện đi lệch (mô phỏng, GPS bình thường)</td><td>trễ trung vị 2,3–3,0 s (13–15 m); báo lệch nhầm 0,07–1,0 lần / 100 km tùy kiểu đi</td></tr>
+<tr><td>Bảng chỉ đường TP.HCM</td><td>533.112 nút → 2,1 MB, dựng ~0,5 s trên máy tính; tuyến giống hệt tìm đường thật ở 6 điểm xuất phát</td></tr>
+<tr><td>Firmware node 2</td><td>1.238.425 byte (39 % flash), RAM tĩnh 95 KB; PSRAM còn trống ~4,6 MB khi chạy</td></tr>
+<tr><td>Firmware node 1</td><td>554.184 byte (17 % flash), RAM tĩnh 26 KB</td></tr>
+<tr><td>Hiệu năng vẽ trên phần cứng thật</td><td>vẽ 40 ms + đẩy ra màn 32 ms / khung, bộ đệm bản đồ trúng ~31 % lúc khởi động (tăng dần khi chạy), nhiệt chip 36 °C (log <code>[perf]</code> qua USB)</td></tr>
+<tr><td>CAN thật</td><td>nhận hàng trăm khung, 0 lỗi TX / RX / bus</td></tr>
+<tr><td>Thẻ nhớ thật</td><td>nhận thẻ 16 GB ở 4 MHz lần thử đầu, đọc đủ 12 file bản đồ</td></tr>
+</table>
+</section>
+
+<section id="hanche">
+<h2>11. Hạn chế và hướng phát triển</h2>
+<ul>
+  <li>Muốn thêm hoặc đổi điểm đến phải rút thẻ nhớ cắm vào điện thoại. Hướng phát triển: chép bảng qua Wi-Fi (node 2 đã có Wi-Fi nhận bản đồ).</li>
+  <li>Chỉ dẫn được tới 10 điểm đã lưu, không nhập điểm mới ngay trên xe được.</li>
+  <li>GPS NEO-6M 5 Hz chỉ có GPS; dùng ATGM336H (GPS + BeiDou, 10 Hz) sẽ chính xác hơn, firmware đã tự nhận module này.</li>
+  <li>Lắp trên breadboard, không hàn: nguồn và GND dễ lỏng khi rung. Bước tiếp theo là làm mạch in.</li>
+  <li>Màn hình chịu tối đa 60 °C: đỗ xe ngoài nắng gắt nên tháo hoặc che màn.</li>
+  <li>Tìm địa điểm offline mới tìm theo tên đường và địa điểm có tên trong OSM; tìm online cần mạng.</li>
+</ul>
+</section>
+
+<section id="thumuc">
+<h2>12. Nội dung thư mục này</h2>
+<ul class="files">
+  <li>BaoCao_DoAn.html – trang báo cáo này (mở bằng trình duyệt; Ctrl+P để in ra PDF)</li>
+  <li>so_do/ – sơ đồ khối, datapath, truyền dữ liệu, schematic node 1 và node 2 (PNG + SVG)</li>
+  <li>anh_man_hinh_xe/ – 15 ảnh màn hình xe 480×320</li>
+  <li>anh_app/ – 13 ảnh app</li>
+  <li>demo-app-diem-den.mp4 – video demo app (đã có sẵn trong thư mục)</li>
+</ul>
+<p>Mã nguồn đầy đủ (firmware 2 node, app, công cụ tạo bản đồ, mô phỏng, file APK và firmware đã biên dịch): <a href="https://github.com/kminh1151/uit-navigate-maps">github.com/kminh1151/uit-navigate-maps</a>. Dữ liệu bản đồ © OpenStreetMap contributors (ODbL).</p>
+</section>
+</main>
+</body>
+</html>

@@ -1,0 +1,34 @@
+name: smart_mirror
+description: Ứng dụng cho màn hình dẫn đường thông minh xe máy v6 (đồ án Thiết kế hệ thống nhúng - UIT)
+publish_to: none
+version: 6.0.0+6
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+  flutter: ">=3.22.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_blue_plus: ^1.32.12        # BLE: quét, ghép đôi, ghi/notify
+  shared_preferences: ^2.3.2         # lưu hồ sơ, người thân, cài đặt
+  geolocator: ^13.0.1                # GPS + tốc độ
+  permission_handler: ^11.3.1
+  flutter_foreground_task: ^8.10.0   # dịch vụ nền: giữ BLE khi màn hình tắt, điện thoại trong cốp
+  sensors_plus: ^6.0.1               # phát hiện va chạm dự phòng ngay trên điện thoại
+  http: ^1.2.2                       # tải danh mục / gói bản đồ, chép bản đồ sang màn hình qua Wi-Fi
+  path_provider: ^2.1.4              # chỗ lưu bản đồ trong máy
+  archive: ^3.6.1                    # giải nén gói bản đồ .zip
+  ffi: ^2.1.3                        # gọi bộ tính đường C++ (libsmnav.so)
+  crypto: ^3.0.5                     # SHA-256 kiểm file tải về
+  file_picker: ^8.1.2                # thêm gói bản đồ từ file .zip có sẵn trong máy
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/uit_emblem.png

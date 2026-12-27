@@ -1,0 +1,8 @@
+# Node 2 (ESP32-S3 N16R8, flash 16 MB): 1 vung app 3 MB + 13,5 MB LittleFS chua ban do khi KHONG co the nho.
+# Co the nho thi phan vung "spiffs" bo trong, ban do doc tu the. Nap ban do vao flash: pio run -e node2 -t uploadfs
+# Name,   Type, SubType,  Offset,   Size
+nvs,      data, nvs,      0x9000,   0x5000
+otadata,  data, ota,      0xe000,   0x2000
+app0,     app,  factory,  0x10000,  0x300000
+spiffs,   data, spiffs,   0x310000, 0xCE0000
+coredump, data, coredump, 0xFF0000, 0x10000

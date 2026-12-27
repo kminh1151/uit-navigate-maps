@@ -1,0 +1,214 @@
+
+=== GPS 10 Hz binh thuong: 120 chuyen ===
+  #000 di dung tuyen            8.2 km  toi:co  phat hien:  -   0.0 s     0 m  tinh lai 0  nham 0  keo 0  nguon dung  toi uu 1.00     0 ms
+  #001 re nham (di thang)      20.4 km  toi:co  phat hien: co   2.2 s    13 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00    27 ms
+  #002 re sai phia             16.6 km  toi:co  phat hien: co   2.3 s    14 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00   117 ms
+  #003 re som 1 nga            12.8 km  toi:co  phat hien: co   2.7 s    12 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00    86 ms
+  #004 quay dau giua duong      4.2 km  toi:co  phat hien: co   6.3 s    14 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00    15 ms
+  #005 di dung tuyen           23.6 km  toi:co  phat hien:  -   0.0 s     0 m  tinh lai 2  nham 1  keo 1  nguon SAI  toi uu 1.00   687 ms
+  #006 re nham (di thang)       6.3 km  toi:co  phat hien: co   1.9 s    11 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00    23 ms
+  #007 re sai phia              9.3 km  toi:co  phat hien: co   2.0 s    12 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00     3 ms
+  #008 re som 1 nga            17.0 km  toi:co  phat hien: co   2.8 s    12 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00    79 ms
+  #009 quay dau giua duong      7.6 km  toi:co  phat hien: co   6.7 s    17 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00    41 ms
+  #010 di dung tuyen           18.8 km  toi:co  phat hien:  -   0.0 s     0 m  tinh lai 0  nham 0  keo 0  nguon dung  toi uu 1.00     0 ms
+  #011 re nham (di thang)      13.7 km  toi:co  phat hien: co   2.3 s    14 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00   732 ms
+  #012 re sai phia              6.6 km  toi:co  phat hien: co   3.6 s    16 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00     2 ms
+  #013 re som 1 nga            16.5 km  toi:co  phat hien: co   2.1 s    12 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00   960 ms
+  #014 quay dau giua duong      4.5 km  toi:co  phat hien: co  10.5 s    44 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00     1 ms
+  #015 di dung tuyen           11.6 km  toi:co  phat hien:  -   0.0 s     0 m  tinh lai 0  nham 0  keo 0  nguon dung  toi uu 1.00     0 ms
+  #016 re nham (di thang)      10.6 km  toi:co  phat hien: co  11.2 s    59 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00     4 ms
+  #017 re sai phia             21.7 km  toi:co  phat hien: co   3.6 s    26 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00     3 ms
+  #018 re som 1 nga            11.1 km  toi:co  phat hien: co  14.8 s    71 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00     4 ms
+  #019 quay dau giua duong     11.4 km  toi:co  phat hien: co  20.4 s    83 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00    27 ms
+  #020 di dung tuyen           16.8 km  toi:co  phat hien:  -   0.0 s     0 m  tinh lai 0  nham 0  keo 0  nguon dung  toi uu 1.00     0 ms
+  #021 re nham (di thang)      14.9 km  toi:co  phat hien: co   1.8 s     8 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00     8 ms
+  #022 re sai phia             13.2 km  toi:co  phat hien: co   2.2 s    10 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00   994 ms
+  #023 re som 1 nga            11.8 km  toi:co  phat hien: co  21.7 s    96 m  tinh lai 2  nham 0  keo 1  nguon SAI  toi uu 1.00    42 ms
+  #024 quay dau giua duong     12.3 km  toi:co  phat hien: co   7.8 s    23 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00    98 ms
+  #025 di dung tuyen           12.0 km  toi:co  phat hien:  -   0.0 s     0 m  tinh lai 0  nham 0  keo 0  nguon dung  toi uu 1.00     0 ms
+  #026 re nham (di thang)      12.7 km  toi:co  phat hien: co   6.1 s    37 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00     5 ms
+  #027 re sai phia              4.9 km  toi:co  phat hien: co   6.9 s    37 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00    24 ms
+  #028 re som 1 nga             6.6 km  toi:co  phat hien: co   1.0 s     4 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00    12 ms
+  #029 quay dau giua duong     10.6 km  toi:co  phat hien: co   5.9 s    12 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00   123 ms
+  #030 di dung tuyen           12.4 km  toi:co  phat hien:  -   0.0 s     0 m  tinh lai 0  nham 0  keo 0  nguon dung  toi uu 1.00     0 ms
+  #031 re nham (di thang)      19.5 km  toi:co  phat hien: co   1.8 s    10 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00   562 ms
+  #032 re sai phia              4.1 km  toi:co  phat hien: co   1.7 s     9 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00    13 ms
+  #033 re som 1 nga            16.7 km  toi:co  phat hien: co   2.9 s    13 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00    10 ms
+  #034 quay dau giua duong      5.3 km  toi:co  phat hien: co   7.3 s    21 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00     6 ms
+  #035 di dung tuyen           14.4 km  toi:co  phat hien:  -   0.0 s     0 m  tinh lai 0  nham 0  keo 0  nguon dung  toi uu 1.00     0 ms
+  #036 re nham (di thang)      18.6 km  toi:co  phat hien: co   1.7 s     7 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00    54 ms
+  #037 re sai phia              4.7 km  toi:co  phat hien: co   2.8 s    12 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00     0 ms
+  #038 re som 1 nga             9.8 km  toi:co  phat hien: co   2.2 s    10 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00   475 ms
+  #039 quay dau giua duong     13.3 km  toi:co  phat hien: co   7.2 s    20 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00    36 ms
+  #040 di dung tuyen           14.4 km  toi:co  phat hien:  -   0.0 s     0 m  tinh lai 0  nham 0  keo 0  nguon dung  toi uu 1.00     0 ms
+  #041 re nham (di thang)      11.9 km  toi:co  phat hien: co   1.8 s     8 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00     0 ms
+  #042 re sai phia              9.1 km  toi:co  phat hien: co   3.7 s    16 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00     3 ms
+  #043 re som 1 nga             3.0 km  toi:co  phat hien: co   2.3 s    10 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00     2 ms
+  #044 quay dau giua duong     10.1 km  toi:co  phat hien: co   6.6 s    14 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00   110 ms
+  #045 di dung tuyen           15.9 km  toi:co  phat hien:  -   0.0 s     0 m  tinh lai 0  nham 0  keo 0  nguon dung  toi uu 1.00     0 ms
+  #046 re nham (di thang)       3.2 km  toi:co  phat hien: co   2.0 s    11 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00     5 ms
+  #047 re sai phia              8.7 km  toi:co  phat hien: co   4.2 s    26 m  tinh lai 2  nham 0  keo 1  nguon SAI  toi uu 1.00    26 ms
+  #048 re som 1 nga            12.3 km  toi:co  phat hien: co   3.0 s    13 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00    73 ms
+  #049 quay dau giua duong     23.4 km  toi:co  phat hien: co   5.2 s     8 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00    24 ms
+  #050 di dung tuyen           13.8 km  toi:co  phat hien:  -   0.0 s     0 m  tinh lai 0  nham 0  keo 0  nguon dung  toi uu 1.00     0 ms
+  #051 re nham (di thang)      12.5 km  toi:co  phat hien: co   1.4 s     7 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00    12 ms
+  #052 re sai phia             10.8 km  toi:co  phat hien: co   1.6 s     9 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00  1187 ms
+  #053 re som 1 nga            11.1 km  toi:co  phat hien: co   2.7 s    12 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00     9 ms
+  #054 quay dau giua duong     10.3 km  toi:co  phat hien: co  10.5 s    36 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00    54 ms
+  #055 di dung tuyen            8.9 km  toi:co  phat hien:  -   0.0 s     0 m  tinh lai 0  nham 0  keo 0  nguon dung  toi uu 1.00     0 ms
+  #056 re nham (di thang)      19.2 km  toi:co  phat hien: co   1.7 s     9 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00     9 ms
+  #057 re sai phia             11.9 km  toi:co  phat hien: co   2.0 s    12 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00    62 ms
+  #058 re som 1 nga            10.2 km  toi:co  phat hien: co   2.4 s    14 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00     8 ms
+  #059 quay dau giua duong     13.9 km  toi:co  phat hien: co  14.0 s    64 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00    63 ms
+  #060 di dung tuyen           10.4 km  toi:co  phat hien:  -   0.0 s     0 m  tinh lai 0  nham 0  keo 0  nguon dung  toi uu 1.00     0 ms
+  #061 re nham (di thang)      12.7 km  toi:co  phat hien: co   2.2 s    13 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00   148 ms
+  #062 re sai phia              3.8 km  toi:co  phat hien: co   2.0 s     9 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00     2 ms
+  #063 re som 1 nga             6.2 km  toi:co  phat hien: co   3.1 s    14 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00    60 ms
+  #064 quay dau giua duong     12.0 km  toi:co  phat hien: co   6.1 s    12 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00    70 ms
+  #065 di dung tuyen           22.2 km  toi:co  phat hien:  -   0.0 s     0 m  tinh lai 0  nham 0  keo 0  nguon dung  toi uu 1.00     0 ms
+  #066 re nham (di thang)      13.8 km  toi:co  phat hien: co   2.1 s    12 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00   105 ms
+  #067 re sai phia             16.8 km  toi:co  phat hien: co   2.1 s    12 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00   303 ms
+  #068 re som 1 nga            19.8 km  toi:co  phat hien: co  22.2 s    98 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00    12 ms
+  #069 quay dau giua duong     17.1 km  toi:co  phat hien: co   7.3 s    20 m  tinh lai 3  nham 0  keo 2  nguon SAI  toi uu 1.00    11 ms
+  #070 di dung tuyen           15.9 km  toi:co  phat hien:  -   0.0 s     0 m  tinh lai 0  nham 0  keo 0  nguon dung  toi uu 1.00     0 ms
+  #071 re nham (di thang)       6.8 km  toi:co  phat hien: co   2.2 s    13 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00    50 ms
+  #072 re sai phia              2.4 km  toi:co  phat hien: co   1.4 s     7 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00     7 ms
+  #073 re som 1 nga             2.1 km  toi:co  phat hien: co   2.6 s    12 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00     1 ms
+  #074 quay dau giua duong      8.2 km  toi:co  phat hien: co  17.3 s    84 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00    12 ms
+  #075 di dung tuyen            9.4 km  toi:co  phat hien:  -   0.0 s     0 m  tinh lai 0  nham 0  keo 0  nguon dung  toi uu 1.00     0 ms
+  #076 re nham (di thang)       6.8 km  toi:co  phat hien: co   1.7 s     9 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00    40 ms
+  #077 re sai phia              3.2 km  toi:co  phat hien: co   6.4 s    35 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00    16 ms
+  #078 re som 1 nga            15.9 km  toi:co  phat hien: co   2.2 s    13 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00   211 ms
+  #079 quay dau giua duong     10.1 km  toi:co  phat hien: co   6.7 s    16 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00    20 ms
+  #080 di dung tuyen            5.7 km  toi:co  phat hien:  -   0.0 s     0 m  tinh lai 0  nham 0  keo 0  nguon dung  toi uu 1.00     0 ms
+  #081 re nham (di thang)      20.0 km  toi:co  phat hien: co  12.0 s    91 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00  1026 ms
+  #082 re sai phia             11.5 km  toi:co  phat hien: co   2.6 s    12 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00     4 ms
+  #083 re som 1 nga            12.2 km  toi:co  phat hien: co   2.5 s    11 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00   322 ms
+  #084 quay dau giua duong     11.4 km  toi:co  phat hien: co  16.2 s    73 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00    52 ms
+  #085 di dung tuyen            6.7 km  toi:co  phat hien:  -   0.0 s     0 m  tinh lai 0  nham 0  keo 0  nguon dung  toi uu 1.00     0 ms
+  #086 re nham (di thang)      10.4 km  toi:co  phat hien: co   2.5 s    11 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00   137 ms
+  #087 re sai phia             10.1 km  toi:co  phat hien: co   2.1 s    12 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00     7 ms
+  #088 re som 1 nga             2.5 km  toi:co  phat hien: co   4.0 s    18 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00     0 ms
+  #089 quay dau giua duong     12.9 km  toi:co  phat hien: co   6.5 s    14 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00    88 ms
+  #090 di dung tuyen           20.7 km  toi:co  phat hien:  -   0.0 s     0 m  tinh lai 0  nham 0  keo 0  nguon dung  toi uu 1.00     0 ms
+  #091 re nham (di thang)       9.0 km  toi:co  phat hien: co  10.6 s    71 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00    80 ms
+  #092 re sai phia             18.6 km  toi:co  phat hien: co   3.4 s    24 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00   486 ms
+  #093 re som 1 nga            17.6 km  toi:co  phat hien: co   2.0 s     9 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00   136 ms
+  #094 quay dau giua duong     18.8 km  toi:co  phat hien: co   6.8 s    17 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00    20 ms
+  #095 di dung tuyen           16.3 km  toi:co  phat hien:  -   0.0 s     0 m  tinh lai 0  nham 0  keo 0  nguon dung  toi uu 1.00     0 ms
+  #096 re nham (di thang)      10.1 km  toi:co  phat hien: co   2.2 s    12 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00    15 ms
+  #097 re sai phia             12.4 km  toi:co  phat hien: co   3.2 s    14 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00    26 ms
+  #098 re som 1 nga            13.4 km  toi:co  phat hien: co   5.1 s    29 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00   113 ms
+  #099 quay dau giua duong     12.7 km  toi:co  phat hien: co   7.4 s    18 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00   109 ms
+  #100 di dung tuyen            6.6 km  toi:co  phat hien:  -   0.0 s     0 m  tinh lai 0  nham 0  keo 0  nguon dung  toi uu 1.00     0 ms
+  #101 re nham (di thang)       8.4 km  toi:co  phat hien: co   2.5 s    16 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00    32 ms
+  #102 re sai phia             12.9 km  toi:co  phat hien: co   1.9 s    11 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00    10 ms
+  #103 re som 1 nga            13.0 km  toi:co  phat hien: co   1.9 s     8 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00    38 ms
+  #104 quay dau giua duong      7.8 km  toi:co  phat hien: co   6.4 s    15 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00     6 ms
+  #105 di dung tuyen            7.5 km  toi:co  phat hien:  -   0.0 s     0 m  tinh lai 0  nham 0  keo 0  nguon dung  toi uu 1.00     0 ms
+  #106 re nham (di thang)      11.3 km  toi:co  phat hien: co  12.7 s    70 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00   186 ms
+  #107 re sai phia              5.0 km  toi:co  phat hien: co   4.0 s    18 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00    12 ms
+  #108 re som 1 nga             6.0 km  toi:co  phat hien: co   2.1 s    12 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00    68 ms
+  #109 quay dau giua duong     20.8 km  toi:co  phat hien: co   8.1 s    21 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00    21 ms
+  #110 di dung tuyen           11.6 km  toi:co  phat hien:  -   0.0 s     0 m  tinh lai 0  nham 0  keo 0  nguon dung  toi uu 1.00     0 ms
+  #111 re nham (di thang)       6.2 km  toi:co  phat hien: co   1.4 s     6 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00    11 ms
+  #112 re sai phia              9.3 km  toi:co  phat hien: co  18.6 s    11 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00    36 ms
+  #113 re som 1 nga            10.0 km  toi:co  phat hien: co   2.1 s    12 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00     2 ms
+  #114 quay dau giua duong     13.6 km  toi:co  phat hien: co   7.5 s    19 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00     0 ms
+  #115 di dung tuyen           17.2 km  toi:co  phat hien:  -   0.0 s     0 m  tinh lai 0  nham 0  keo 0  nguon dung  toi uu 1.00     0 ms
+  #116 re nham (di thang)       9.7 km  toi:co  phat hien: co   3.5 s    25 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00    32 ms
+  #117 re sai phia             12.1 km  toi:co  phat hien: co   2.3 s    10 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00     7 ms
+  #118 re som 1 nga             8.9 km  toi:co  phat hien: co   8.6 s    38 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00    66 ms
+  #119 quay dau giua duong      3.6 km  toi:co  phat hien: co   7.3 s    19 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00     7 ms
+
+=== GPS 10 Hz nhieu da duong nang (khu nha cao tang): 40 chuyen ===
+  #120 di dung tuyen           17.3 km  toi:co  phat hien:  -   0.0 s     0 m  tinh lai 0  nham 0  keo 0  nguon dung  toi uu 1.00     0 ms
+  #121 re nham (di thang)      17.8 km  toi:co  phat hien: co   2.5 s    11 m  tinh lai 3  nham 2  keo 0  nguon SAI  toi uu 1.00    75 ms
+  #122 re sai phia             14.2 km  toi:co  phat hien: co   6.1 s    34 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00   134 ms
+  #123 re som 1 nga            10.0 km  toi:co  phat hien: co   2.0 s    11 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00    89 ms
+  #124 quay dau giua duong      6.3 km  toi:co  phat hien: co   6.8 s    17 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00     8 ms
+  #125 di dung tuyen            7.7 km  toi:co  phat hien:  -   0.0 s     0 m  tinh lai 0  nham 0  keo 0  nguon dung  toi uu 1.00     0 ms
+  #126 re nham (di thang)      11.0 km  toi:co  phat hien: co   2.2 s    11 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00    13 ms
+  #127 re sai phia             11.4 km  toi:co  phat hien: co   6.7 s    32 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00     1 ms
+  #128 re som 1 nga            13.3 km  toi:co  phat hien: co   1.6 s     7 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00   931 ms
+  #129 quay dau giua duong     17.4 km  toi:co  phat hien: co   5.9 s    11 m  tinh lai 3  nham 1  keo 1  nguon SAI  toi uu 1.00  1139 ms
+  #130 di dung tuyen           14.8 km  toi:co  phat hien:  -   0.0 s     0 m  tinh lai 1  nham 1  keo 0  nguon dung  toi uu 1.00     1 ms
+  #131 re nham (di thang)      12.2 km  toi:co  phat hien: co  23.0 s   203 m  tinh lai 2  nham 0  keo 1  nguon SAI  toi uu 1.00   116 ms
+  #132 re sai phia              4.2 km  toi:co  phat hien: co   2.3 s    10 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00    11 ms
+  #133 re som 1 nga            21.8 km  toi:co  phat hien: co   1.8 s     8 m  tinh lai 2  nham 1  keo 0  nguon SAI  toi uu 1.00   870 ms
+  #134 quay dau giua duong     16.5 km  toi:co  phat hien: co  12.9 s    64 m  tinh lai 1  nham 0  keo 0  nguon SAI  toi uu 1.00     3 ms
+  #135 di dung tuyen           18.6 km  toi:co  phat hien:  -   0.0 s     0 m  tinh lai 0  nham 0  keo 0  nguon dung  toi uu 1.00     0 ms
+  #136 re nham (di thang)      10.6 km  toi:co  phat hien: co   2.0 s    12 m  tinh lai 2  nham 1  keo 0  nguon SAI  toi uu 1.00    46 ms
+  #137 re sai phia              8.8 km  toi:co  phat hien: co   1.9 s     9 m  tinh lai 1  nham 0  keo 0  nguon SAI  toi uu 1.00    36 ms
+  #138 re som 1 nga             9.4 km  toi:co  phat hien: co   2.5 s    11 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00   109 ms
+  #139 quay dau giua duong      6.9 km  toi:co  phat hien: co   9.8 s    43 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00    42 ms
+  #140 di dung tuyen           15.5 km  toi:co  phat hien:  -   0.0 s     0 m  tinh lai 1  nham 1  keo 0  nguon dung  toi uu 1.00    23 ms
+  #141 re nham (di thang)      11.5 km  toi:co  phat hien: co   1.6 s     9 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00   174 ms
+  #142 re sai phia              7.1 km  toi:co  phat hien: co   1.6 s     9 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00    10 ms
+  #143 re som 1 nga             9.8 km  toi:co  phat hien: co   2.8 s    12 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00    52 ms
+  #144 quay dau giua duong      9.3 km  toi:co  phat hien: co   8.0 s    21 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00    34 ms
+  #145 di dung tuyen           15.4 km  toi:co  phat hien:  -   0.0 s     0 m  tinh lai 0  nham 0  keo 0  nguon dung  toi uu 1.00     0 ms
+  #146 re nham (di thang)      16.9 km  toi:co  phat hien: co   9.0 s    48 m  tinh lai 6  nham 2  keo 3  nguon SAI  toi uu 1.00   337 ms
+  #147 re sai phia             20.9 km  toi:co  phat hien: co   2.4 s    15 m  tinh lai 3  nham 1  keo 1  nguon SAI  toi uu 1.00    94 ms
+  #148 re som 1 nga             5.1 km  toi:co  phat hien: co   1.7 s     7 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00     2 ms
+  #149 quay dau giua duong      9.6 km  toi:co  phat hien: co   7.1 s    16 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00     0 ms
+  #150 di dung tuyen            4.7 km  toi:co  phat hien:  -   0.0 s     0 m  tinh lai 0  nham 0  keo 0  nguon dung  toi uu 1.00     0 ms
+  #151 re nham (di thang)      10.6 km  toi:co  phat hien: co   1.6 s     9 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00    28 ms
+  #152 re sai phia              5.0 km  toi:co  phat hien: co   8.8 s    46 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00    68 ms
+  #153 re som 1 nga             9.0 km  toi:co  phat hien: co   2.8 s    17 m  tinh lai 3  nham 1  keo 1  nguon SAI  toi uu 1.00    73 ms
+  #154 quay dau giua duong     22.2 km  toi:co  phat hien: co   8.7 s    29 m  tinh lai 3  nham 2  keo 0  nguon SAI  toi uu 1.00   560 ms
+  #155 di dung tuyen            7.4 km  toi:co  phat hien:  -   0.0 s     0 m  tinh lai 0  nham 0  keo 0  nguon dung  toi uu 1.00     0 ms
+  #156 re nham (di thang)      16.4 km  toi:co  phat hien: co   5.7 s    38 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00    58 ms
+  #157 re sai phia             15.8 km  toi:co  phat hien: co   2.1 s    12 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00     7 ms
+  #158 re som 1 nga            12.9 km  toi:co  phat hien: co   9.4 s    42 m  tinh lai 4  nham 0  keo 3  nguon SAI  toi uu 1.00   116 ms
+  #159 quay dau giua duong     19.7 km  toi:co  phat hien: co   7.5 s    18 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00   380 ms
+
+=== GPS 1 Hz: 40 chuyen ===
+  #160 di dung tuyen           15.8 km  toi:co  phat hien:  -   0.0 s     0 m  tinh lai 0  nham 0  keo 0  nguon dung  toi uu 1.00     0 ms
+  #161 re nham (di thang)      22.0 km  toi:co  phat hien: co  40.6 s   315 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00   259 ms
+  #162 re sai phia             14.5 km  toi:co  phat hien: co   3.7 s    16 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00    13 ms
+  #163 re som 1 nga            10.9 km  toi:co  phat hien: co   5.3 s    29 m  tinh lai 2  nham 1  keo 0  nguon dung  toi uu 1.00   326 ms
+  #164 quay dau giua duong     10.2 km  toi:co  phat hien: co   8.7 s    33 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00    15 ms
+  #165 di dung tuyen            7.4 km  toi:co  phat hien:  -   0.0 s     0 m  tinh lai 0  nham 0  keo 0  nguon dung  toi uu 1.00     0 ms
+  #166 re nham (di thang)       8.9 km  toi:co  phat hien: co   2.7 s    12 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00    34 ms
+  #167 re sai phia              8.4 km  toi:co  phat hien: co   2.7 s    17 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00     9 ms
+  #168 re som 1 nga            15.9 km  toi:co  phat hien: co   3.2 s    14 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00  1119 ms
+  #169 quay dau giua duong     16.6 km  toi:co  phat hien: co  11.0 s    39 m  tinh lai 1  nham 0  keo 0  nguon SAI  toi uu 1.00    33 ms
+  #170 di dung tuyen           19.9 km  toi:co  phat hien:  -   0.0 s     0 m  tinh lai 0  nham 0  keo 0  nguon dung  toi uu 1.00     0 ms
+  #171 re nham (di thang)      13.7 km  toi:co  phat hien: co   4.3 s    20 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00    17 ms
+  #172 re sai phia             18.3 km  toi:co  phat hien: co   4.0 s    18 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00   231 ms
+  #173 re som 1 nga            11.2 km  toi:co  phat hien: co   2.5 s    11 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00    57 ms
+  #174 quay dau giua duong     10.6 km  toi:co  phat hien: co   8.0 s    22 m  tinh lai 1  nham 0  keo 0  nguon SAI  toi uu 1.00    42 ms
+  #175 di dung tuyen           10.4 km  toi:co  phat hien:  -   0.0 s     0 m  tinh lai 0  nham 0  keo 0  nguon dung  toi uu 1.00     0 ms
+  #176 re nham (di thang)       8.4 km  toi:co  phat hien: co   3.0 s    13 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00     3 ms
+  #177 re sai phia             14.6 km  toi:co  phat hien: co  14.4 s    82 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00    60 ms
+  #178 re som 1 nga            12.9 km  toi:co  phat hien: co   2.7 s    17 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00     1 ms
+  #179 quay dau giua duong      8.7 km  toi:co  phat hien: co   6.9 s    18 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00     8 ms
+  #180 di dung tuyen            3.4 km  toi:co  phat hien:  -   0.0 s     0 m  tinh lai 0  nham 0  keo 0  nguon dung  toi uu 1.00     0 ms
+  #181 re nham (di thang)      15.0 km  toi:co  phat hien: co   0.8 s     4 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00   145 ms
+  #182 re sai phia              9.0 km  toi:co  phat hien:nhap   0.0 s     0 m  tinh lai 0  nham 0  keo 0  nguon dung  toi uu 1.00     0 ms
+  #183 re som 1 nga             8.2 km  toi:co  phat hien: co   3.6 s    16 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00    12 ms
+  #184 quay dau giua duong     10.8 km  toi:co  phat hien: co   7.3 s    17 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00     5 ms
+  #185 di dung tuyen           14.2 km  toi:co  phat hien:  -   0.0 s     0 m  tinh lai 0  nham 0  keo 0  nguon dung  toi uu 1.00     0 ms
+  #186 re nham (di thang)      11.1 km  toi:co  phat hien: co   7.1 s    48 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00     4 ms
+  #187 re sai phia             11.0 km  toi:co  phat hien: co   2.0 s    11 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00    12 ms
+  #188 re som 1 nga            18.2 km  toi:co  phat hien: co   2.4 s    14 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00     3 ms
+  #189 quay dau giua duong      8.8 km  toi:co  phat hien: co   7.5 s    18 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00     3 ms
+  #190 di dung tuyen           11.2 km  toi:co  phat hien:  -   0.0 s     0 m  tinh lai 0  nham 0  keo 0  nguon dung  toi uu 1.00     0 ms
+  #191 re nham (di thang)      16.4 km  toi:co  phat hien: co   3.6 s    20 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00    14 ms
+  #192 re sai phia              7.5 km  toi:co  phat hien: co   6.9 s    32 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00    46 ms
+  #193 re som 1 nga             8.6 km  toi:co  phat hien: co   3.0 s    13 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00    76 ms
+  #194 quay dau giua duong      8.9 km  toi:co  phat hien: co   5.8 s    11 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00     1 ms
+  #195 di dung tuyen            7.2 km  toi:co  phat hien:  -   0.0 s     0 m  tinh lai 0  nham 0  keo 0  nguon dung  toi uu 1.00     0 ms
+  #196 re nham (di thang)       8.1 km  toi:co  phat hien: co   3.3 s    14 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00   122 ms
+  #197 re sai phia             16.7 km  toi:co  phat hien: co   3.7 s    16 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00     3 ms
+  #198 re som 1 nga            11.3 km  toi:co  phat hien: co   6.6 s    34 m  tinh lai 1  nham 0  keo 0  nguon dung  toi uu 1.00    29 ms
+  #199 quay dau giua duong      2.4 km  toi:co  phat hien: co  17.2 s    65 m  tinh lai 1  nham 0  keo 0  nguon SAI  toi uu 1.00    10 ms
+
+=== TONG HOP (200 chuyen, 2354 km) ===
+di dung tuyen           40 chuyen    512 km | toi noi  40 | nham 3 (0.59 /100 km) | keo theo 1 | nguon dung 39/40 | toi uu 40 | xau nhat 1.00
+re nham (di thang)      40 chuyen    499 km | toi noi  40 | phat hien 40/40, tre trung vi 2.3 s / 13 m, p95 12.7 s / 91 m | nham 5 (1.00 /100 km) | keo theo 4 | nguon dung 36/40 | toi uu 40 | xau nhat 1.00
+re sai phia             40 chuyen    427 km | toi noi  40 | phat hien 40/40, tre trung vi 2.7 s / 14 m, p95 8.8 s / 37 m | nham 1 (0.23 /100 km) | keo theo 2 | nguon dung 37/40 | toi uu 40 | xau nhat 1.00
+re som 1 nga            40 chuyen    455 km | toi noi  40 | phat hien 40/40, tre trung vi 2.7 s / 13 m, p95 14.8 s / 71 m | nham 3 (0.66 /100 km) | keo theo 5 | nguon dung 36/40 | toi uu 40 | xau nhat 1.00
+quay dau giua duong     40 chuyen    461 km | toi noi  40 | phat hien 40/40, tre trung vi 7.4 s / 19 m, p95 17.2 s / 73 m | nham 3 (0.65 /100 km) | keo theo 3 | nguon dung 33/40 | toi uu 40 | xau nhat 1.00
+tinh lai xau nhat: 1012 nut, 911 trang the, ~1187 ms tren ESP32-S3

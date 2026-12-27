@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.10)
+project(smnav CXX)
+set(CMAKE_CXX_STANDARD 17)
+file(GLOB NAV_SRC ${CMAKE_CURRENT_SOURCE_DIR}/nav/*.cpp)
+add_library(smnav SHARED smnav_ffi.cpp ${NAV_SRC})
+target_include_directories(smnav PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/nav)
+target_compile_options(smnav PRIVATE -O2 -fvisibility=hidden -Wno-unused-variable)
+target_link_options(smnav PRIVATE "-Wl,-z,max-page-size=16384")
